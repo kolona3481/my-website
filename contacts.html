@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — CSSC SUNRUI</title>
+    <meta name="description" content="Контакты CSSC SUNRUI: телефон, email, адрес офиса. Официальный поставщик судовых красок в России.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-inner">
+                    <div class="header-contacts-top">
+                        <a href="mailto:sunrui.cssc@gmail.com">sunrui.cssc@gmail.com</a>
+                        <span>Официальный поставщик судовых красок CSSC в России</span>
+                    </div>
+                    <div class="social-links">
+                        <a href="#">VK</a>
+                        <a href="#">TG</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="header-bottom">
+                <a href="index.html" class="logo">
+                    <div class="logo-img">SR</div>
+                    <div class="logo-text">SUN<span>RUI</span></div>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="about.html">О компании</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <div class="phone-block">
+                        <a href="tel:88002225281" class="phone-number">8 800 222-52-81</a>
+                        <span class="phone-label">Бесплатно по России</span>
+                    </div>
+                    <a href="#order" class="btn">Оставить заявку</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Главная</a> <span>→</span> Контакты
+            </div>
+            <h1>Контакты</h1>
+        </div>
+    </div>
+
+    <section class="contacts-page">
+        <div class="container">
+            <div class="contacts-grid">
+                <div class="contact-info">
+                    <h3>Свяжитесь с нами</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h4>Телефон</h4>
+                            <p><a href="tel:88002225281">8 800 222-52-81</a></p>
+                            <p style="font-size: 13px; color: var(--gray); margin-top: 5px;">Бесплатно по России</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <h4>Email</h4>
+                            <p><a href="mailto:info@sunrui.ru">info@sunrui.ru</a></p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h4>Адрес</h4>
+                            <p>Россия, г. Владивосток, ул. Днепровская, д. 29, стр. 3</p>
+                            <p style="font-size: 13px; color: var(--gray); margin-top: 5px;">Склады также в Москве и Санкт-Петербурге</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">⏰</div>
+                        <div>
+                            <h4>Режим работы</h4>
+                            <p>Пн-Пт: 9:00 - 18:00</p>
+                            <p style="font-size: 13px; color: var(--gray); margin-top: 5px;">Техническая поддержка: 24/7</p>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <h4 style="margin-bottom: 15px;">Социальные сети</h4>
+                        <div class="social-links">
+                            <a href="#" style="width: 50px; height: 50px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">VK</a>
+                            <a href="#" style="width: 50px; height: 50px; background: var(--primary); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">TG</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form" id="order">
+                    <h3>Оставить заявку</h3>
+                    <p style="color: var(--gray); margin-bottom: 25px;">Заполните форму, и мы свяжемся с вами в ближайшее время</p>
+                    
+                    <form onsubmit="submitForm(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" name="name" placeholder="Ваше имя" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" name="phone" placeholder="Телефон" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Email">
+                        </div>
+                        <div class="form-group">
+                            <select name="category">
+                                <option value="">Выберите категорию</option>
+                                <option value="antifouling">Противообрастающие</option>
+                                <option value="anticorrosive">Антикоррозионные</option>
+                                <option value="ice">Ледовые</option>
+                                <option value="deck">Палубные</option>
+                                <option value="tank">Покрытия танков</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" placeholder="Сообщение или вопрос"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-accent">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <span class="logo-text">SUN<span>RUI</span></span>
+                    <p>Официальный поставщик судовых красок CSSC в России. Международные технологии судостроения с гарантией поставок.</p>
+                </div>
+                <div class="footer-menu">
+                    <h4>Продукция</h4>
+                    <ul class="footer-links">
+                        <li><a href="catalog.html">Противообрастающие</a></li>
+                        <li><a href="catalog.html">Антикоррозионные</a></li>
+                        <li><a href="catalog.html">Ледовые</a></li>
+                        <li><a href="catalog.html">Палубные</a></li>
+                        <li><a href="catalog.html">Покрытия танков</a></li>
+                    </ul>
+                </div>
+                <div class="footer-menu">
+                    <h4>Компания</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Контакты</h4>
+                    <p><a href="tel:88002225281">8 800 222-52-81</a></p>
+                    <p><a href="mailto:sunrui.cssc@gmail.com">sunrui.cssc@gmail.com</a></p>
+                    <p>Владивосток, Москва, Санкт-Петербург</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 CSSC SUNRUI Russia. Официальный поставщик. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function submitForm(e) {
+            e.preventDefault();
+            const form = e.target;
+            alert('Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.');
+            form.reset();
+        }
+    </script>
+</body>
+</html>

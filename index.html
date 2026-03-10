@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSSC SUNRUI — Официальный поставщик судовых красок в России</title>
+    <meta name="description" content="CSSC SUNRUI — официальный поставщик судовых красок CSSC в России. Международные технологии судостроения с гарантией поставок и полной технической поддержкой.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-inner">
+                    <div class="header-contacts-top">
+                        <a href="mailto:sunrui.cssc@gmail.com">sunrui.cssc@gmail.com</a>
+                        <span>Официальный поставщик судовых красок CSSC в России</span>
+                    </div>
+                    <div class="social-links">
+                        <a href="#">VK</a>
+                        <a href="#">TG</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="header-bottom">
+                <a href="index.html" class="logo">
+                    <div class="logo-img">SR</div>
+                    <div class="logo-text">SUN<span>RUI</span></div>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="about.html">О компании</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <div class="phone-block">
+                        <a href="tel:88002225281" class="phone-number">8 800 222-52-81</a>
+                        <span class="phone-label">Бесплатно по России</span>
+                    </div>
+                    <a href="contacts.html#order" class="btn">Оставить заявку</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-inner">
+                <div class="hero-content">
+                    <h1>Судовые краски CSSC с международной сертификацией</h1>
+                    <p class="subtitle">Официальные поставки в Россию. Антикоррозионные покрытия для судов, танкеров и верфей.</p>
+                    <div class="hero-features">
+                        <div class="hero-feature">Официальный поставщик CSSC</div>
+                        <div class="hero-feature">Сертификаты IMO, DNV, ABS, Lloyd's</div>
+                        <div class="hero-feature">Срок службы до 15 лет</div>
+                        <div class="hero-feature">Снижение расхода топлива до 8%</div>
+                        <div class="hero-feature">Цена на 10-20% ниже европейских брендов</div>
+                    </div>
+                </div>
+                <div class="hero-form" id="order">
+                    <h3>Оставить заявку</h3>
+                    <p>Получите расчёт стоимости и консультацию специалиста</p>
+                    <form onsubmit="submitForm(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" name="name" placeholder="Ваше имя" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" name="phone" placeholder="Телефон" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Email">
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" placeholder="Какие материалы интересуют?"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-accent">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="certifications">
+        <div class="container">
+            <div class="section-title">
+                <h2>Международные сертификаты</h2>
+                <p>Продукция CSSC сертифицирована ведущими морскими классификационными обществаствами</p>
+            </div>
+            <div class="cert-grid">
+                <div class="cert-item">
+                    <div class="cert-logo">IMO</div>
+                    <h4>International Maritime Organization</h4>
+                    <p>Международная морская организация</p>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-logo">DNV</div>
+                    <h4>Det Norske Veritas</h4>
+                    <p>Норвежское классификационное общество</p>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-logo">ABS</div>
+                    <h4>American Bureau of Shipping</h4>
+                    <p>Американское бюро судоходства</p>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-logo">LR</div>
+                    <h4>Lloyd's Register</h4>
+                    <p>Регистр Ллойда</p>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-logo">ISO</div>
+                    <h4>ISO 9001</h4>
+                    <p>Система менеджмента качества</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="catalog-preview">
+        <div class="container">
+            <div class="section-title">
+                <h2>Линейки продукции CSSC</h2>
+                <p>Полный спектр судовых лакокрасочных материалов для всех типов судов</p>
+            </div>
+            <div class="catalog-grid">
+                <div class="catalog-item">
+                    <div class="catalog-item-img">🛡️</div>
+                    <div class="catalog-item-body">
+                        <h3>Антикоррозионные покрытия</h3>
+                        <p>Надёжная защита корпуса и надстроек от коррозии в морской среде</p>
+                        <a href="catalog.html" class="catalog-item-link">Подробнее →</a>
+                    </div>
+                </div>
+                <div class="catalog-item">
+                    <div class="catalog-item-img">⚓</div>
+                    <div class="catalog-item-body">
+                        <h3>Антиобрастающие покрытия</h3>
+                        <p>Снижение расхода топлива до 8% за счёт защиты от обрастания</p>
+                        <a href="catalog.html" class="catalog-item-link">Подробнее →</a>
+                    </div>
+                </div>
+                <div class="catalog-item">
+                    <div class="catalog-item-img">🛢️</div>
+                    <div class="catalog-item-body">
+                        <h3>Покрытия балластных танков</h3>
+                        <p>Специальная защита танков от коррозии и балластной воды</p>
+                        <a href="catalog.html" class="catalog-item-link">Подробнее →</a>
+                    </div>
+                </div>
+                <div class="catalog-item">
+                    <div class="catalog-item-img">🔥</div>
+                    <div class="catalog-item-body">
+                        <h3>Огнезащитные покрытия</h3>
+                        <p>Сертифицированная огнезащита для морских конструкций</p>
+                        <a href="catalog.html" class="catalog-item-link">Подробнее →</a>
+                    </div>
+                </div>
+                <div class="catalog-item">
+                    <div class="catalog-item-img">甲板</div>
+                    <div class="catalog-item-body">
+                        <h3>Покрытия палуб и трюмов</h3>
+                        <p>Износостойкие покрытия для высоких эксплуатационных нагрузок</p>
+                        <a href="catalog.html" class="catalog-item-link">Подробнее →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Где применяются судовые краски CSSC</h2>
+                <p>Продукция CSSC используется на ведущих мировых верфях и судах</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">🚢</div>
+                    <h3>Грузовые суда</h3>
+                    <p>Контейнеровозы, балкеры, RO-RO суда — комплексная защита корпуса</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">🛢️</div>
+                    <h3>Танкеры</h3>
+                    <p>Нефтяные и химические танкеры, танкеры-газовозы</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">❄️</div>
+                    <h3>Ледоколы</h3>
+                    <p>Специальные покрытия для судов ледового класса Arc4-Arc9</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">⚓</div>
+                    <h3>Военные корабли</h3>
+                    <p>Покрытия для кораблей ВМФ с особыми требованиями</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">⛵</div>
+                    <h3>Яхты</h3>
+                    <p>Премиальные покрытия для прогулочных и спортивных яхт</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">🏗️</div>
+                    <h3>Портовые конструкции</h3>
+                    <p>Защита причалов, пирсов и морских сооружений</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="comparison">
+        <div class="container">
+            <div class="section-title">
+                <h2>CSSC vs Российские производители</h2>
+                <p>Сравнение судовых покрытий CSSC с российскими аналогами</p>
+            </div>
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Параметр</th>
+                            <th>CSSC</th>
+                            <th>Российские ЛКМ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Международные сертификаты</td>
+                            <td class="check">IMO, DNV, ABS, Lloyd's, ISO</td>
+                            <td>Чаще только ГОСТ</td>
+                        </tr>
+                        <tr>
+                            <td>Срок службы покрытий</td>
+                            <td class="check">до 15 лет</td>
+                            <td>8–10 лет</td>
+                        </tr>
+                        <tr>
+                            <td>Антиобрастающие технологии</td>
+                            <td class="check">Полный цикл</td>
+                            <td>Ограниченно</td>
+                        </tr>
+                        <tr>
+                            <td>Расход краски</td>
+                            <td class="check">Ниже на 10-15%</td>
+                            <td>Средний</td>
+                        </tr>
+                        <tr>
+                            <td>Цена</td>
+                            <td class="check">На 10-20% ниже европейских брендов</td>
+                            <td>Средняя</td>
+                        </tr>
+                        <tr>
+                            <td>Техническая поддержка</td>
+                            <td class="check">Инженерное сопровождение 24/7</td>
+                            <td>Ограниченная</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Преимущества CSSC</h2>
+                <p>Официальный поставщик с полным спектром услуг</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <h4>Официальный поставщик CSSC</h4>
+                    <p>Прямые поставки от производителя с гарантией оригинальной продукции</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🏆</div>
+                    <h4>Международные сертификаты</h4>
+                    <p>Сертификаты IMO, DNV, ABS, Lloyd's Register, ISO 9001</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">15</div>
+                    <h4>Срок службы до 15 лет</h4>
+                    <p>Преимущество перед российскими аналогами</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <h4>Антиобрастающие технологии</h4>
+                    <p>Снижение расхода топлива до 8%</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📦</div>
+                    <h4>Стабильные поставки</h4>
+                    <p>Собственный склад и логистика по всей России</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="exhibitions">
+        <div class="container">
+            <div class="section-title">
+                <h2>Выставки и мероприятия</h2>
+                <p>Мы участвуем в ведущих отраслевых выставках</p>
+            </div>
+            <div class="exhibitions-grid">
+                <div class="exhibition-card">
+                    <div class="exhibition-year">2025</div>
+                    <h3>НЕВА</h3>
+                    <p>Международная выставка судостроения и морского транспорта</p>
+                    <div class="exhibition-info">
+                        <span>Санкт-Петербург</span>
+                        <span>Стенд Н3 247</span>
+                    </div>
+                </div>
+                <div class="exhibition-card">
+                    <div class="exhibition-year">2024</div>
+                    <h3>Интерлакокраска</h3>
+                    <p>Международная выставка лакокрасочных материалов</p>
+                    <div class="exhibition-info">
+                        <span>Москва, Экспоцентр</span>
+                        <span>Стенд 72C70</span>
+                    </div>
+                </div>
+                <div class="exhibition-card">
+                    <div class="exhibition-year">2024</div>
+                    <h3>АгроПромМаш</h3>
+                    <p>Международная выставка сельскохозяйственной техники</p>
+                    <div class="exhibition-info">
+                        <span>Москва, Экспоцентр</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наши объекты</h2>
+                <p>Реализованные проекты с использованием покрытий CSSC</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img" style="background: linear-gradient(135deg, var(--secondary), var(--primary));">
+                        🚢
+                    </div>
+                    <div class="project-body">
+                        <h3>Танкеры</h3>
+                        <p>Антикоррозионная защита танкеров для перевозки нефти и нефтепродуктов</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img" style="background: linear-gradient(135deg, var(--primary), var(--primary-dark));">
+                        ⚓
+                    </div>
+                    <div class="project-body">
+                        <h3>Контейнеровозы</h3>
+                        <p>Покрытия для морских контейнеровозов всех типов</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img" style="background: linear-gradient(135deg, var(--secondary), var(--primary-dark));">
+                        ⛵
+                    </div>
+                    <div class="project-body">
+                        <h3>Балкеры</h3>
+                        <p>Защита корпусов балкеров от коррозии в морской среде</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img" style="background: linear-gradient(135deg, var(--accent), #E55A00);">
+                        🛳️
+                    </div>
+                    <div class="project-body">
+                        <h3>Пассажирские суда</h3>
+                        <p>Комплексные системы покрытий для пассажирских судов и паромов</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img" style="background: linear-gradient(135deg, var(--primary), var(--secondary));">
+                        🏗️
+                    </div>
+                    <div class="project-body">
+                        <h3>Портовые конструкции</h3>
+                        <p>Защита причалов, пирсов и портового оборудования</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img" style="background: linear-gradient(135deg, var(--primary-dark), var(--secondary));">
+                        🌊
+                    </div>
+                    <div class="project-body">
+                        <h3>Морские платформы</h3>
+                        <p>Покрытия для нефтегазовых платформ и морских сооружений</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Наши видео</h2>
+                <p>Видео о продукции и технологиях CSSC</p>
+            </div>
+            <div class="video-grid">
+                <div class="video-card">
+                    <div class="video-wrapper">
+                        <iframe src="https://rutube.ru/play/embed/0376077c731b93b15411a8c4e7c75b4f/?autoplay=0" frameborder="0" allow="clipboard-write; autoplay" webkitAllowFullScreen mozallowfullscreen allowfullscreen></iframe>
+                    </div>
+                    <h3>О бренде CSSC</h3>
+                    <p>Презентация компании и продукции</p>
+                </div>
+                <div class="video-card">
+                    <div class="video-wrapper" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 12px; min-height: 200px;">
+                        <div style="text-align: center; color: white; padding: 20px;">
+                            <div style="font-size: 48px; margin-bottom: 15px;">🎬</div>
+                            <p style="font-size: 14px; opacity: 0.9;">Дополнительные видео<br>скоро</p>
+                        </div>
+                    </div>
+                    <h3>Технологии нанесения</h3>
+                    <p>Процесс нанесения лакокрасочных материалов</p>
+                </div>
+                <div class="video-card">
+                    <div class="video-wrapper" style="display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--secondary), var(--primary-dark)); border-radius: 12px; min-height: 200px;">
+                        <div style="text-align: center; color: white; padding: 20px;">
+                            <div style="font-size: 48px; margin-bottom: 15px;">🚢</div>
+                            <p style="font-size: 14px; opacity: 0.9;">Проекты<br>клиентов</p>
+                        </div>
+                    </div>
+                    <h3>Проекты клиентов</h3>
+                    <p>Примеры выполненных работ</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tech-support">
+        <div class="container">
+            <div class="section-title">
+                <h2>Техническая поддержка</h2>
+                <p>Полный цикл сервисного сопровождения проектов</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">📋</div>
+                    <h3>Подбор системы покрытия</h3>
+                    <p>Индивидуальный подбор лакокрасочной системы под конкретные условия эксплуатации судна</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">👨‍🔧</div>
+                    <h3>Инженерное сопровождение</h3>
+                    <p>Выезд инженера на верфь для контроля качества нанесения и консультаций</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">📖</div>
+                    <h3>Рекомендации по нанесению</h3>
+                    <p>Техническая документация, технологические карты и инструкции по применению</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Получите консультацию эксперта</h2>
+            <p>Подберём оптимальное покрытие для вашего судна с учётом всех требований</p>
+            <a href="contacts.html#order" class="btn">Подобрать покрытие</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <span class="logo-text">CSSC <span>SUNRUI</span></span>
+                    <p>Официальный поставщик судовых красок CSSC в России. Международные технологии судостроения с гарантией поставок.</p>
+                </div>
+                <div class="footer-menu">
+                    <h4>Продукция</h4>
+                    <ul class="footer-links">
+                        <li><a href="catalog.html">Противообрастающие</a></li>
+                        <li><a href="catalog.html">Антикоррозионные</a></li>
+                        <li><a href="catalog.html">Ледовые</a></li>
+                        <li><a href="catalog.html">Палубные</a></li>
+                        <li><a href="catalog.html">Покрытия танков</a></li>
+                    </ul>
+                </div>
+                <div class="footer-menu">
+                    <h4>Компания</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Контакты</h4>
+                    <p><a href="tel:88002225281">8 800 222-52-81</a></p>
+                    <p><a href="mailto:sunrui.cssc@gmail.com">sunrui.cssc@gmail.com</a></p>
+                    <p>Россия, Владивосток, ул. Днепровская, 29, стр. 3</p>
+                    <div class="social-links">
+                        <a href="#">VK</a>
+                        <a href="#">TG </div>
+               </a>
+                    </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 CSSC SUNRUI Russia. Официальный поставщик. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function submitForm(e) {
+            e.preventDefault();
+            const form = e.target;
+            alert('Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время.');
+            form.reset();
+        }
+    </script>
+</body>
+</html>

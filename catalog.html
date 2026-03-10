@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог судовых красок CSSC — купить в России</title>
+    <meta name="description" content="Каталог судовых красок CSSC: антикоррозионные, антиобрастающие, покрытия балластных танков. Официальные поставки в Россию.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .catalog-layout {
+            display: flex;
+            gap: 40px;
+        }
+        
+        .catalog-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+        }
+        
+        .catalog-main {
+            flex: 1;
+        }
+        
+        .filter-block {
+            background: var(--white);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .filter-block h3 {
+            font-size: 16px;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        
+        .filter-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+        
+        .filter-option label {
+            font-size: 14px;
+            color: var(--dark);
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        
+        .filter-option label:hover {
+            color: var(--primary);
+        }
+        
+        .filter-reset {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: var(--light);
+            color: var(--gray);
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .filter-reset:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        .products-grid-new {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        
+        .product-card-new {
+            background: var(--white);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s;
+        }
+        
+        .product-card-new:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 25px rgba(0,102,179,0.12);
+        }
+        
+        .product-type-badge {
+            display: inline-block;
+            background: var(--light);
+            color: var(--gray);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+        
+        .product-card-new h3 {
+            font-size: 18px;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .product-card-new > p {
+            color: var(--gray);
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .product-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 15px;
+        }
+        
+        .product-tag {
+            padding: 4px 10px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 500;
+        }
+        
+        .product-specs-mini {
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .product-specs-mini li {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            font-size: 13px;
+        }
+        
+        .product-specs-mini span {
+            color: var(--gray);
+        }
+        
+        .no-products {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+            font-size: 15px;
+        }
+        
+        @media (max-width: 992px) {
+            .catalog-layout {
+                flex-direction: column;
+            }
+            
+            .catalog-sidebar {
+                width: 100%;
+            }
+            
+            .products-grid-new {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-inner">
+                    <div class="header-contacts-top">
+                        <a href="mailto:sunrui.cssc@gmail.com">sunrui.cssc@gmail.com</a>
+                        <span>Официальный поставщик судовых красок CSSC в России</span>
+                    </div>
+                    <div class="social-links">
+                        <a href="#">VK</a>
+                        <a href="#">TG</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="header-bottom">
+                <a href="index.html" class="logo">
+                    <div class="logo-img">SR</div>
+                    <div class="logo-text">SUN<span>RUI</span></div>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="about.html">О компании</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <div class="phone-block">
+                        <a href="tel:88002225281" class="phone-number">8 800 222-52-81</a>
+                        <span class="phone-label">Бесплатно по России</span>
+                    </div>
+                    <a href="contacts.html#order" class="btn">Оставить заявку</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Главная</a> <span>→</span> Каталог
+            </div>
+            <h1>Каталог продукции</h1>
+        </div>
+    </div>
+
+    <section class="catalog-page" style="padding-bottom: 80px;">
+        <div class="container">
+            <div class="catalog-layout">
+                <aside class="catalog-sidebar">
+                    <div class="filter-block">
+                        <h3>Категория</h3>
+                        <div class="filter-options">
+                            <div class="filter-option">
+                                <input type="checkbox" id="cat1" data-category="antifouling" checked>
+                                <label for="cat1">Противообрастающие</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="cat2" data-category="anticorrosion" checked>
+                                <label for="cat2">Антикоррозионные</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="cat3" data-category="ice" checked>
+                                <label for="cat3">Ледовые</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="cat4" data-category="deck" checked>
+                                <label for="cat4">Палубные</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="cat5" data-category="tank" checked>
+                                <label for="cat5">Покрытия танков</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="cat6" data-category="primer" checked>
+                                <label for="cat6">Грунтовки</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-block">
+                        <h3>Тип покрытия</h3>
+                        <div class="filter-options">
+                            <div class="filter-option">
+                                <input type="checkbox" id="type1" data-type="epoxy" checked>
+                                <label for="type1">Эпоксидные</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="type2" data-type="polyurethane" checked>
+                                <label for="type2">Полиуретановые</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="type3" data-type="alkyd" checked>
+                                <label for="type3">Алкидные</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="type4" data-type="acrylic" checked>
+                                <label for="type4">Акриловые</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="type5" data-type="zinc" checked>
+                                <label for="type5">Цинкнаполненные</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-reset" onclick="resetFilters()">Сбросить фильтр</div>
+                </aside>
+                
+                <div class="catalog-main">
+                    <div class="products-grid-new" id="productsGrid">
+                        <!-- HB53-5 Грунт эпоксидный универсальный -->
+                        <div class="product-card-new" data-category="primer" data-type="epoxy">
+                            <span class="product-type-badge">Грунтовки</span>
+                            <h3>SUNRUI HB53-5</h3>
+                            <p>Грунт эпоксидный универсальный, двухкомпонентный. Для создания надёжного связующего слоя между антикоррозийными и противообрастающими покрытиями.</p>
+                            <div class="product-tags">
+                                <span class="product-tag">Универсальный</span>
+                                <span class="product-tag">Двухкомпонентный</span>
+                            </div>
+                            <ul class="product-specs-mini">
+                                <li>Сухой остаток <span>57% ± 2%</span></li>
+                                <li>Толщина плёнки <span>100 мкм (сухая)</span></li>
+                            </ul>
+                            <a href="https://pigment-vl.ru/upload/iblock/417/z3mmisndv7isj2ct40kheclo4mc4oivs/SUNRUI_HB53_5_grunt-epoksidnyi_-universalnyi_-.pdf" target="_blank" class="btn btn-download">Скачать PDF</a>
+                            <a href="contacts.html#order" class="btn">Запросить цену</a>
+                        </div>
+                        
+                        <!-- H45-66 Эпоксидное покрытие для питьевой воды -->
+                        <div class="product-card-new" data-category="tank" data-type="epoxy">
+                            <span class="product-type-badge">Покрытия танков</span>
+                            <h3>SUNRUI H45-66</h3>
+                            <p>Двухкомпонентное эпоксидное покрытие без содержания растворителей. Специально разработано для защиты резервуаров с питьевой водой.</p>
+                            <div class="product-tags">
+                                <span class="product-tag">Без растворителей</span>
+                                <span class="product-tag">Для питьевой воды</span>
+                            </div>
+                            <ul class="product-specs-mini">
+                                <li>Сухой остаток <span>100%</span></li>
+                                <li>Толщина плёнки <span>300 мкм (сухая)</span></li>
+                            </ul>
+                            <a href="https://pigment-vl.ru/upload/iblock/368/kqe2myqqv9de002y0usbqrguf9r6efcc/SUNRUI_H45_66_epoksidnoe-pokrytie-dlya-rezervuarov-s-pitevoi_-vodoi_-.pdf" target="_blank" class="btn btn-download">Скачать PDF</a>
+                            <a href="contacts.html#order" class="btn">Запросить цену</a>
+                        </div>
+                        
+                        <!-- H06-51 Многоцелевой эпоксидный грунт -->
+                        <div class="product-card-new" data-category="primer" data-type="epoxy">
+                            <span class="product-type-badge">Грунтовки</span>
+                            <h3>SUNRUI H06-51</h3>
+                            <p>Двухкомпонентная эпоксидная антикоррозионная, износостойкая, химстойкая грунтовка для комплексной защиты металлических поверхностей.</p>
+                            <div class="product-tags">
+                                <span class="product-tag">Антикоррозионная</span>
+                                <span class="product-tag">Химстойкая</span>
+                            </div>
+                            <ul class="product-specs-mini">
+                                <li>Сухой остаток <span>80% ± 2%</span></li>
+                                <li>Толщина плёнки <span>150 мкм (сухая)</span></li>
+                            </ul>
+                            <a href="https://pigment-vl.ru/upload/iblock/0ae/tjdlms5kl70fse3c5dswcautj1f012hd/SUNRUI_H06_51_mnogotselevoi_-epoksidnyi_-antikorrozionnyi_-grunt.pdf" target="_blank" class="btn btn-download">Скачать PDF</a>
+                            <a href="contacts.html#order" class="btn">Запросить цену</a>
+                        </div>
+                        
+                        <!-- C53-1 Алкидная грунтовка -->
+                        <div class="product-card-new" data-category="primer" data-type="alkyd">
+                            <span class="product-type-badge">Грунтовки</span>
+                            <h3>SUNRUI C53-1</h3>
+                            <p>Быстросохнущая однокомпонентная алкидная антикоррозийная грунтовка. Для надёжной защиты металлических поверхностей в надводных зонах.</p>
+                            <div class="product-tags">
+                                <span class="product-tag">Быстросохнущая</span>
+                                <span class="product-tag">Однокомпонентная</span>
+                            </div>
+                            <ul class="product-specs-mini">
+                                <li>Сухой остаток <span>55% ± 2%</span></li>
+                                <li>Толщина плёнки <span>80 мкм (сухая)</span></li>
+                            </ul>
+                            <a href="https://pigment-vl.ru/upload/iblock/bcd/453qc4vzwytq2cdk69jal08usfil0f0t/SUNRUI_C53_1_grunt-alkidnyi_-bystrosokhnushchii_-.pdf" target="_blank" class="btn btn-download">Скачать PDF</a>
+                            <a href="contacts.html#order" class="btn">Запросить цену</a>
+                        </div>
+                        
+                        <!-- C43-1 Алкидная эмаль -->
+                        <div class="product-card-new" data-category="deck" data-type="alkyd">
+                            <span class="product-type-badge">Эмали</span>
+                            <h3>SUNRUI C43-1</h3>
+                            <p>Однокомпонентная алкидная эмаль с пониженной горючестью и дымовыделением. Для окраски жилых помещений, надстроек и других надводных зон судов.</p>
+                            <div class="product-tags">
+                                <span class="product-tag">Пониженная горючесть</span>
+                                <span class="product-tag">Сертификаты IMO</span>
+                            </div>
+                            <ul class="product-specs-mini">
+                                <li>Сухой остаток <span>50% ± 3%</span></li>
+                                <li>Толщина плёнки <span>40 мкм (сухая)</span></li>
+                            </ul>
+                            <a href="https://pigment-vl.ru/upload/iblock/e2f/ykihbpt6hvus5d51c52v9n2sncdirm23/SUNRUI_C43_1_alkidnaya-emal-.pdf" target="_blank" class="btn btn-download">Скачать PDF</a>
+                            <a href="contacts.html#order" class="btn">Запросить цену</a>
+                        </div>
+                        
+                        <!-- BS43-91 Полиуретановая эмаль -->
+                        <div class="product-card-new" data-category="deck" data-type="polyurethane">
+                            <span class="product-type-badge">Эмали</span>
+                            <h3>SUNRUI BS43-91</h3>
+                            <p>Двухкомпонентная полиуретановая эмаль, алифатическая, износостойкая. Для надводных поверхностей судов.</p>
+                            <div class="product-tags">
+                                <span class="product-tag">УФ-стойкость</span>
+                                <span class="product-tag">Глянцевая</span>
+                            </div>
+                            <ul class="product-specs-mini">
+                                <li>Сухой остаток <span>60% ± 2%</span></li>
+                                <li>Толщина плёнки <span>40 мкм (сухая)</span></li>
+                            </ul>
+                            <a href="https://pigment-vl.ru/upload/iblock/4a8/pyy99kse17ccjju7f69xkjp7jin4bubi/SUNRUI_BS43_91_emal-poliuretanovaya.pdf" target="_blank" class="btn btn-download">Скачать PDF</a>
+                            <a href="contacts.html#order" class="btn">Запросить цену</a>
+                        </div>
+                        
+                        <!-- BR50-11 Противообрастающее покрытие -->
+                        <div class="product-card-new" data-category="antifouling" data-type="epoxy">
+                            <span class="product-type-badge">Противообрастающие</span>
+                            <h3>SUNRUI BR50-11</h3>
+                            <p>Противообрастающее покрытие CDP типа самошлифующееся, не содержащее ТБТ, однокомпонентное. Для эффективной защиты корпусов судов от обрастания.</p>
+                            <div class="product-tags">
+                                <span class="product-tag">Без ТБТ</span>
+                                <span class="product-tag">Самошлифующееся</span>
+                            </div>
+                            <ul class="product-specs-mini">
+                                <li>Сухой остаток <span>62% ± 2%</span></li>
+                                <li>Толщина плёнки <span>140 мкм (сухая)</span></li>
+                            </ul>
+                            <a href="https://pigment-vl.ru/upload/iblock/626/hsz83mjp7int14w1tx2ui9lz2fom531p/SUNRUI_BR50_11_protivoobrastayushchee-pokrytie-CDP-tipa_-ne-soderzhashchee-TBT.pdf" target="_blank" class="btn btn-download">Скачать PDF</a>
+                            <a href="contacts.html#order" class="btn">Запросить цену</a>
+                        </div>
+                        
+                        <!-- H44-83 Эпоксидное покрытие с каменноугольным пеком -->
+                        <div class="product-card-new" data-category="anticorrosion" data-type="epoxy">
+                            <span class="product-type-badge">Антикоррозионные</span>
+                            <h3>SUNRUI H44-83</h3>
+                            <p>Двухкомпонентное эпоксидное покрытие с каменноугольным пеком. Для подводных частей судов, портовых сооружений и конструкций.</p>
+                            <div class="product-tags">
+                                <span class="product-tag">Каменноугольный пек</span>
+                                <span class="product-tag">Для морской воды</span>
+                            </div>
+                            <ul class="product-specs-mini">
+                                <li>Сухой остаток <span>75% ± 2%</span></li>
+                                <li>Толщина плёнки <span>125 мкм (сухая)</span></li>
+                            </ul>
+                            <a href="https://pigment-vl.ru/upload/iblock/d8c/aflz1302zlo49o0jafvbe51shopnz6q0/SUNRUI_H44_83_pokrytie-epoksidnoe-s-kamennougolnym-pekom-dlya-morskoi_-vody.pdf" target="_blank" class="btn btn-download">Скачать PDF</a>
+                            <a href="contacts.html#order" class="btn">Запросить цену</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <span class="logo-text">SUN<span>RUI</span></span>
+                    <p>Официальный поставщик судовых красок CSSC в России. Международные технологии судостроения с гарантией поставок.</p>
+                </div>
+                <div class="footer-menu">
+                    <h4>Продукция</h4>
+                    <ul class="footer-links">
+                        <li><a href="catalog.html">Противообрастающие</a></li>
+                        <li><a href="catalog.html">Антикоррозионные</a></li>
+                        <li><a href="catalog.html">Ледовые</a></li>
+                        <li><a href="catalog.html">Палубные</a></li>
+                        <li><a href="catalog.html">Покрытия танков</a></li>
+                    </ul>
+                </div>
+                <div class="footer-menu">
+                    <h4>Компания</h4>
+                    <ul class="footer-links">
+                        <li><a href="about.html">О нас</a></li>
+                        <li><a href="catalog.html">Каталог</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Контакты</h4>
+                    <p><a href="tel:88002225281">8 800 222-52-81</a></p>
+                    <p><a href="mailto:sunrui.cssc@gmail.com">sunrui.cssc@gmail.com</a></p>
+                    <p>Владивосток</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                © 2026 CSSC SUNRUI Russia. Официальный поставщик. Все права защищены.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const checkboxes = document.querySelectorAll('.filter-option input[type="checkbox"]');
+        
+        checkboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', filterProducts);
+        });
+        
+        function filterProducts() {
+            const checkedCategories = Array.from(document.querySelectorAll('[data-category]:checked')).map(cb => cb.dataset.category);
+            const checkedTypes = Array.from(document.querySelectorAll('[data-type]:checked')).map(cb => cb.dataset.type);
+            
+            const products = document.querySelectorAll('.product-card-new');
+            
+            products.forEach(product => {
+                const category = product.dataset.category;
+                const type = product.dataset.type;
+                
+                if (checkedCategories.includes(category) && checkedTypes.includes(type)) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+        
+        function resetFilters() {
+            checkboxes.forEach(cb => cb.checked = true);
+            filterProducts();
+        }
+    </script>
+</body>
+</html>
