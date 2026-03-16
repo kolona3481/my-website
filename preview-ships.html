@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSSC SUNRUI — Наши объекты</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0B2A4A;
+            --secondary: #1F6FB2;
+            --accent: #FF6A00;
+            --background: #0A0A0A;
+            --surface: #141414;
+            --surface-light: #1E1E1E;
+            --white: #FFFFFF;
+            --text: #FFFFFF;
+            --text-muted: #888888;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--background); 
+            color: var(--text); 
+            line-height: 1.6;
+        }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+        a { text-decoration: none; color: inherit; }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.8);
+            backdropdrop-filter: blur(20px);
+        }
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--white);
+        }
+        .logo span { color: var(--secondary); }
+        .nav { display: flex; gap: 40px; }
+        .nav a {
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav a:hover, .nav a.active { color: var(--white); }
+        .nav a.active { border-bottom: 2px solid var(--accent); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 40px 80px;
+            background: linear-gradient(180deg, rgba(10,10,10,0.7) 0%, rgba(10,10,10,0.9) 50%, var(--background) 100%),
+                        url('images/hero-bg.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--white) 0%, #AAAAAA 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 20px;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 50px;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 60px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: var(--surface);
+            border: 1px solid var(--surface-light);
+            color: var(--text-muted);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--white);
+        }
+
+        /* Ships Grid */
+        .ships-section {
+            padding: 0 60px 80px;
+        }
+        .section-title {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            padding-top: 40px;
+            border-top: 1px solid var(--surface-light);
+        }
+        .ships-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .ship-card {
+            background: var(--surface);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .ship-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .ship-image {
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            position: relative;
+            overflow: hidden;
+        }
+        .ship-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.4) 100%);
+        }
+        .ship-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        .ship-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--accent);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .ship-info {
+            padding: 24px;
+        }
+        .ship-type {
+            font-size: 12px;
+            color: var(--secondary);
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+        .ship-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+        .ship-specs {
+            display: flex;
+            gap: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--surface-light);
+        }
+        .spec {
+            text-align: center;
+        }
+        .spec-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--white);
+        }
+        .spec-label {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .ship-cta {
+            margin-top: 20px;
+            width: 100%;
+            padding: 14px;
+            background: var(--surface-light);
+            border: none;
+            border-radius: 8px;
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .ship-cta:hover {
+            background: var(--accent);
+        }
+
+        /* Dark Theme Elements */
+        .dark-card {
+            background: var(--surface);
+            border: 1px solid var(--surface-light);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s;
+        }
+        .dark-card:hover {
+            border-color: var(--secondary);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--surface);
+            padding: 60px;
+            border-top: 1px solid var(--surface-light);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+        }
+        .footer-brand {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        .footer-brand span { color: var(--secondary); }
+        .footer p {
+            color: var(--text-muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+        .footer h4 {
+            font-size: 14px;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+        .footer-links {
+            list-style: none;
+        }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a {
+            color: var(--text-muted);
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+        .footer-links a:hover { color: var(--white); }
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid var(--surface-light);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 40px;
+        }
+        .modal.active { display: block; }
+        .modal-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--surface);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .modal-close {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: var(--white);
+            cursor: pointer;
+            z-index: 1001;
+        }
+        .modal-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            padding: 20px;
+        }
+        .modal-gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .modal-info {
+            padding: 30px;
+        }
+        .modal-info h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        .modal-meta {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .modal-meta div {
+            background: var(--surface-light);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .modal-meta .value {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+        .modal-meta .label {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .modal-desc {
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .modal-link {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .modal-link:hover {
+            background: #E55A00;
+        }
+
+        @media (max-width: 1200px) {
+            .ships-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 900px) {
+            .ships-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero h1 { font-size: 48px; }
+            .header, .ships-section { padding-left: 30px; padding-right: 30px; }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .ships-grid { grid-template-columns: 1fr; }
+            .nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="index.html" class="logo">CSSC <span>SUNRUI</span></a>
+        <nav class="nav">
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <a href="preview-ships.html" class="active">Наши объекты</a>
+            <a href="contacts.html">Контакты</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <span class="hero-badge">— Реализованные проекты</span>
+        <h1>Наши объекты</h1>
+        <p>Коллекция судов и промышленных объектов, защищённых высококачественными лакокрасочными материалами CSSC SUNRUI. Надёжность, проверенная временем.</p>
+        
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">Все объекты</button>
+            <button class="filter-btn" data-filter="ship">Суда</button>
+            <button class="filter-btn" data-filter="industrial">Промышленные объекты</button>
+            <button class="filter-btn" data-filter="tanker">Танкеры</button>
+            <button class="filter-btn" data-filter="fisher">Рыболовные суда</button>
+        </div>
+    </section>
+
+    <section class="ships-section">
+        <div class="section-title">— Каталог выполненных проектов</div>
+        
+        <div class="ships-grid">
+            <!-- Project 1: Буксир Орлан -->
+            <div class="ship-card" data-category="ship">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/iblock/523/1.jpg" alt="Буксир Орлан" loading="lazy">
+                    <span class="ship-badge">2014</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Буксир</div>
+                    <h3 class="ship-name">Буксир "Орлан"</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">992 м²</div>
+                            <div class="spec-label">Площадь</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">Владивосток</div>
+                            <div class="spec-label">Место</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-orlan')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 2: Ледокол Мурад -->
+            <div class="ship-card" data-category="ship">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/iblock/ee2/1.jpeg" alt="Ледокол Мурад" loading="lazy">
+                    <span class="ship-badge">2015</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Ледокол</div>
+                    <h3 class="ship-name">Ледокол "Мурад"</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">2800 м²</div>
+                            <div class="spec-label">Площадь</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">Находка</div>
+                            <div class="spec-label">Место</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-murad')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 3: ГЗУ Артемовской ТЭЦ -->
+            <div class="ship-card" data-category="industrial">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/iblock/911/14607163_355858514767683_1889897141950742528_n.jpg" alt="ГЗУ Артемовской ТЭЦ" loading="lazy">
+                    <span class="ship-badge">Промышленность</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Энергетика</div>
+                    <h3 class="ship-name">ГЗУ Артемовской ТЭЦ</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">г. Артем</div>
+                            <div class="spec-label">Место</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">ЛКМ</div>
+                            <div class="spec-label">Материалы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">ЭП-439</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-gzu')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 4: Ферма Находка -->
+            <div class="ship-card" data-category="industrial">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/resize_cache/iblock/7a5/1024_3000_0/img_1891.jpg" alt="Ферма Находка" loading="lazy">
+                    <span class="ship-badge">Металлоконструкции</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Металлоконструкции</div>
+                    <h3 class="ship-name">Ферма г. Находка</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">Находка</div>
+                            <div class="spec-label">Место</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">Антикор</div>
+                            <div class="spec-label">Защита</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-ferma')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 5: Танкер Алиса -->
+            <div class="ship-card" data-category="tanker">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/resize_cache/iblock/d21/1024_3000_0/dlal1503.jpg" alt="Танкер Алиса" loading="lazy">
+                    <span class="ship-badge">Танкер</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Танкер</div>
+                    <h3 class="ship-name">Танкер "Алиса"</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">ЭП-0199</div>
+                            <div class="spec-label">Грунт</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">Надводный борт</div>
+                            <div class="spec-label">Зона</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-alisa')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 6: Петр Богданов -->
+            <div class="ship-card" data-category="ship">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/resize_cache/iblock/1bd/1024_3000_0/17127207_698192270305727_1810231816506834944_n.jpg" alt="Петр Богданов" loading="lazy">
+                    <span class="ship-badge">Рыболовное</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Большой траулер</div>
+                    <h3 class="ship-name">Петр Богданов</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">3800 м²</div>
+                            <div class="spec-label">Площадь</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">РРПК</div>
+                            <div class="spec-label">Заказчик</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">ЭП-0199</div>
+                            <div class="spec-label">Грунт</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-bogdanov')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 7: БМРТ Иван Калинин -->
+            <div class="ship-card" data-category="fisher">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/iblock/431/19535120_689755614556226_452186835666337792_n-_1_.jpg" alt="Иван Калинин" loading="lazy">
+                    <span class="ship-badge">БМРТ</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">БМРТ</div>
+                    <h3 class="ship-name">Иван Калинин</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">ЭП-439</div>
+                            <div class="spec-label">Эмаль</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">Надводный борт</div>
+                            <div class="spec-label">Зона</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-kalinin')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 8: Северный Океан -->
+            <div class="ship-card" data-category="fisher">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/resize_cache/iblock/ee4/gqq4p3evnwj95f8vm9xm0izsy1zi9sfq/1024_3000_0/9e664ae0_3468_4dbf_97ca_8b800262dbb2.JPG" alt="Северный Океан" loading="lazy">
+                    <span class="ship-badge">БМРТ</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Большой траулер</div>
+                    <h3 class="ship-name">Северный Океан</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">ЭП-439</div>
+                            <div class="spec-label">Эмаль</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">Полная</div>
+                            <div class="spec-label">Покраска</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-ocean')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 9: Антикоррозионная защита крана -->
+            <div class="ship-card" data-category="industrial">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/iblock/fa8/5b19c7ca_071c_47a2_b744_8a51a29fb7ad.jpg" alt="Защита крана" loading="lazy">
+                    <span class="ship-badge">Промышленность</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Кран</div>
+                    <h3 class="ship-name">Антикоррозия крана</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">6 фото</div>
+                            <div class="spec-label">Галерея</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">ЛКМ</div>
+                            <div class="spec-label">Материалы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-crane')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 10: РРПК -->
+            <div class="ship-card" data-category="fisher">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/iblock/d5b/img_6096.jpg" alt="РРПК" loading="lazy">
+                    <span class="ship-badge">Рыболовное</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Рыболовное судно</div>
+                    <h3 class="ship-name">РРПК</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">ЭП-439</div>
+                            <div class="spec-label">Эмаль</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">Надводная часть</div>
+                            <div class="spec-label">Зона</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-rppk')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 11: ПЗ Гуцул -->
+            <div class="ship-card" data-category="ship">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/resize_cache/iblock/d57/1024_3000_0/img_8369.jpg" alt="ПЗ Гуцул" loading="lazy">
+                    <span class="ship-badge">2017</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Судно</div>
+                    <h3 class="ship-name">ПЗ Гуцул</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">ЭП-439С</div>
+                            <div class="spec-label">Эмаль</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">Надводный борт</div>
+                            <div class="spec-label">Зона</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">Дальмарпро</div>
+                            <div class="spec-label">Подрядчик</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-gucul')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 12: Завод ECOLOS -->
+            <div class="ship-card" data-category="industrial">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/iblock/ad0/16123673_143162576191121_2373099336620834816_n.jpg" alt="Завод ECOLOS" loading="lazy">
+                    <span class="ship-badge">Промышленность</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Завод</div>
+                    <h3 class="ship-name">Завод ECOLOS</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">ЛКМ</div>
+                            <div class="spec-label">Материалы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">Покраска</div>
+                            <div class="spec-label">Работы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-ecolos')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 13: СК ТехФлот -->
+            <div class="ship-card" data-category="ship">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/resize_cache/iblock/f4b/1024_3000_0/img_0522.jpg" alt="СК ТехФлот" loading="lazy">
+                    <span class="ship-badge">Судно</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Судно</div>
+                    <h3 class="ship-name">ООО "СК ТехФлот"</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">Краски</div>
+                            <div class="spec-label">Материалы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">Окраска</div>
+                            <div class="spec-label">Работы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-techflot')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 14: Типовой -->
+            <div class="ship-card" data-category="ship">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/iblock/7dc/ps1qcpun3wpr821uexf2zb1pqp8aui4f/2712e2f5_034c_4f58_b277_b6fb33f4b5d8.JPG" alt="Типовой проект" loading="lazy">
+                    <span class="ship-badge">Серийный</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Серийное судно</div>
+                    <h3 class="ship-name">Типовой проект</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">Серия</div>
+                            <div class="spec-label">Тип</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">ЛКМ</div>
+                            <div class="spec-label">Материалы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-typical')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 15: Красавец -->
+            <div class="ship-card" data-category="fisher">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/resize_cache/iblock/019/1024_3000_0/img_5948.jpg" alt="Красавец" loading="lazy">
+                    <span class="ship-badge">Рыболовное</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Судно</div>
+                    <h3 class="ship-name">Красавец</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">ЛКМ</div>
+                            <div class="spec-label">Материалы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">РРПК</div>
+                            <div class="spec-label">Заказчик</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-handsome')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 16: Тумнин -->
+            <div class="ship-card" data-category="ship">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/iblock/985/3po1clp3mhhs9e83jmzwvv1vyiem9plh/1b6044e1_2f1a_4520_be44_99b18a5b6744.JPG" alt="Тумнин" loading="lazy">
+                    <span class="ship-badge">Судно</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Судно</div>
+                    <h3 class="ship-name">Тумнин</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">ЛКМ</div>
+                            <div class="spec-label">Материалы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">Покраска</div>
+                            <div class="spec-label">Работы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-tumnin')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 17: Амазонит -->
+            <div class="ship-card" data-category="ship">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/iblock/d46/9ib036nhqpq3f55ib2nrgna7tkhl7mmg/3efbb5ad_d16f_4839_ae37_6e5f316bc46e.JPG" alt="Амазонит" loading="lazy">
+                    <span class="ship-badge">Судно</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Судно</div>
+                    <h3 class="ship-name">Амазонит</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">ЛКМ</div>
+                            <div class="spec-label">Материалы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">Покраска</div>
+                            <div class="spec-label">Работы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-amazonit')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 18: Рыбак -->
+            <div class="ship-card" data-category="fisher">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/iblock/3e0/ow6kc2bueyy6ezdscsji83xr580jveyc/004c1590_cc56_401e_8c67_ecc2ae7a9c8e.JPG" alt="Рыбак" loading="lazy">
+                    <span class="ship-badge">Рыболовное</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Рыболовное судно</div>
+                    <h3 class="ship-name">Рыбак</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">ЛКМ</div>
+                            <div class="spec-label">Материалы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">Покраска</div>
+                            <div class="spec-label">Работы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-rybak')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 19: Код Красный -->
+            <div class="ship-card" data-category="ship">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/iblock/cdc/oatkpja2cai76s6h8ybg4t39vpjec201/4ce0d911_67eb_4aea_8be9_8609a3305929.JPG" alt="Код Красный" loading="lazy">
+                    <span class="ship-badge">Судно</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Судно</div>
+                    <h3 class="ship-name">Код Красный</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">ЛКМ</div>
+                            <div class="spec-label">Материалы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">Покраска</div>
+                            <div class="spec-label">Работы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-redcode')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 20: Синий -->
+            <div class="ship-card" data-category="ship">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/iblock/db9/0tjuamfwxdcx30zcfkc7i6h852awrh35/7dcd52be_64fd_4ea3_807f_2f7ab8f8d561.JPG" alt="Синий" loading="lazy">
+                    <span class="ship-badge">Судно</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Судно</div>
+                    <h3 class="ship-name">Синий</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">ЛКМ</div>
+                            <div class="spec-label">Материалы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">Покраска</div>
+                            <div class="spec-label">Работы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-blue')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 21: Рустика -->
+            <div class="ship-card" data-category="ship">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/iblock/b36/drkxu013vrw50rsoispuo6rb0xag6y6w/672e14b8_d1af_4338_ad4c_679a28af5fc6.JPG" alt="Рустика" loading="lazy">
+                    <span class="ship-badge">Судно</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Судно</div>
+                    <h3 class="ship-name">Рустика</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">ЛКМ</div>
+                            <div class="spec-label">Материалы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">Покраска</div>
+                            <div class="spec-label">Работы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-rustika')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 22: Серийный -->
+            <div class="ship-card" data-category="ship">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/iblock/ff5/bynevl7233lpnfcpjwms1harel8314sh/e7210b68_cb69_4e80_92cf_015bcb6533e9.JPG" alt="Серийный" loading="lazy">
+                    <span class="ship-badge">Серийный</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Серийное судно</div>
+                    <h3 class="ship-name">Серийный</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">Серия</div>
+                            <div class="spec-label">Тип</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">ЛКМ</div>
+                            <div class="spec-label">Материалы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-serial')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 23: Кран -->
+            <div class="ship-card" data-category="industrial">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/iblock/496/o127idfj8e22fa76o4deuk88cdgyqb48/4cb0af29_db58_43fd_a953_5fe7a9421528.JPG" alt="Кран" loading="lazy">
+                    <span class="ship-badge">Промышленность</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Кран</div>
+                    <h3 class="ship-name">Кран</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">Антикор</div>
+                            <div class="spec-label">Защита</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">4 фото</div>
+                            <div class="spec-label">Галерея</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-kran')">Подробнее о проекте</button>
+                </div>
+            </div>
+
+            <!-- Project 24: Подводная часть -->
+            <div class="ship-card" data-category="ship">
+                <div class="ship-image">
+                    <img src="https://pigment-vl.ru/upload/resize_cache/iblock/d5d/1024_3000_0/img_6124.jpg" alt="Подводная часть" loading="lazy">
+                    <span class="ship-badge">Судно</span>
+                </div>
+                <div class="ship-info">
+                    <div class="ship-type">Подводная часть</div>
+                    <h3 class="ship-name">Подводная часть</h3>
+                    <div class="ship-specs">
+                        <div class="spec">
+                            <div class="spec-value">ЭП-0199</div>
+                            <div class="spec-label">Грунт</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">1-й слой</div>
+                            <div class="spec-label">Работы</div>
+                        </div>
+                        <div class="spec">
+                            <div class="spec-value">CSSC</div>
+                            <div class="spec-label">Покрытие</div>
+                        </div>
+                    </div>
+                    <button class="ship-cta" onclick="openModal('project-underwater')">Подробнее о проекте</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal" id="projectModal">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <script>
+        // Filter functionality
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const shipCards = document.querySelectorAll('.ship-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.dataset.filter;
+                
+                shipCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Project data
+        const projectsData = {
+            'project-orlan': {
+                title: 'Буксир "Орлан"',
+                images: [
+                    'https://pigment-vl.ru/upload/iblock/523/1.jpg',
+                    'https://pigment-vl.ru/upload/iblock/465/2.jpg',
+                    'https://pigment-vl.ru/upload/iblock/e63/3.jpg',
+                    'https://pigment-vl.ru/upload/iblock/e2b/4.jpg'
+                ],
+                meta: { year: '2014', location: 'Владивосток', area: '992 м²', investor: 'Частный владелец' },
+                desc: 'Антикоррозионная защита буксира "Орлан". Выполнена полная обработка поверхности судна площадью 992 м² с использованием высококачественных судовых ЛКМ.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/the-tug-eagle/'
+            },
+            'project-murad': {
+                title: 'Ледокол "Мурад"',
+                images: [
+                    'https://pigment-vl.ru/upload/iblock/ee2/1.jpeg',
+                    'https://pigment-vl.ru/upload/iblock/212/2.jpeg',
+                    'https://pigment-vl.ru/upload/iblock/15c/3.jpeg'
+                ],
+                meta: { year: '2015', location: 'Находка', area: '2800 м²', investor: 'Частный владелец' },
+                desc: 'Комплексная антикоррозионная защита ледокола "Мурад". Площадь обработки составила 2800 м². Использованы специальные морские ЛКМ для работы в Арктических условиях.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/icebreaker-murad/'
+            },
+            'project-gzu': {
+                title: 'ГЗУ Артемовской ТЭЦ',
+                images: ['https://pigment-vl.ru/upload/iblock/911/14607163_355858514767683_1889897141950742528_n.jpg'],
+                meta: { location: 'г. Артем', type: 'Энергетика', material: 'ЛКМ', coating: 'ЭП-439' },
+                desc: 'Поставка лакокрасочных материалов для газоочистной установки Артемовской ТЭЦ. Обеспечена надежная антикоррозионная защита металлоконструкций энергетического объекта.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/gzu-artemovskaya-chp-/'
+            },
+            'project-ferma': {
+                title: 'Ферма г. Находка',
+                images: [
+                    'https://pigment-vl.ru/upload/resize_cache/iblock/7a5/1024_3000_0/img_1891.jpg',
+                    'https://pigment-vl.ru/upload/resize_cache/iblock/77c/1024_3000_0/img_1893.jpg',
+                    'https://pigment-vl.ru/upload/resize_cache/iblock/e52/1024_3000_0/img_1894.jpg'
+                ],
+                meta: { location: 'Находка', type: 'Металлоконструкции', work: 'Подрядные работы' },
+                desc: 'Выполнение подрядных работ по антикоррозионной защите металлоконструкций в г. Находка. Компания имеет большой опыт, собственную бригаду и оборудование.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/corrosion-protection-of-steel-structures-finding/'
+            },
+            'project-alisa': {
+                title: 'Танкер "Алиса"',
+                images: [
+                    'https://pigment-vl.ru/upload/resize_cache/iblock/d21/1024_3000_0/dlal1503.jpg',
+                    'https://pigment-vl.ru/upload/resize_cache/iblock/e4c/1024_3000_0/eyfc0671.jpg',
+                    'https://pigment-vl.ru/upload/iblock/e13/gncm3645.jpg'
+                ],
+                meta: { type: 'Танкер', location: 'Дальний Восток', coating: 'ЭП-0199' },
+                desc: 'Покраска надводного борта танкера "Алиса" с использованием эпоксидной эмали ЭП-0199. Качественное покрытие обеспечивает долговременную защиту корпуса судна.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/ledokol-alisa-/'
+            },
+            'project-bogdanov': {
+                title: 'Петр Богданов',
+                images: [
+                    'https://pigment-vl.ru/upload/resize_cache/iblock/1bd/1024_3000_0/17127207_698192270305727_1810231816506834944_n.jpg',
+                    'https://pigment-vl.ru/upload/resize_cache/iblock/c22/1024_3000_0/17495308_402201466827513_5566022743666720768_n.jpg'
+                ],
+                meta: { type: 'Большой траулер', underwater: '1800 м²', aboveWater: '1000 м²', deck: '1000 м²' },
+                desc: 'Полный цикл покраски БМРТ "Петр Богданов" для Русской рыбопромышленной компании. Подводная часть S-1800м², надводный борт S-1000м² и палуба S-1000м². Нанесение грунта на первый слой.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/peter-bogdanov/'
+            },
+            'project-kalinin': {
+                title: 'Иван Калинин',
+                images: [
+                    'https://pigment-vl.ru/upload/iblock/431/19535120_689755614556226_452186835666337792_n-_1_.jpg',
+                    'https://pigment-vl.ru/upload/iblock/c15/18879003_696668953867417_670614247977254912_n.jpg'
+                ],
+                meta: { type: 'БМРТ', coating: 'ЭП-439', zone: 'Надводный борт' },
+                desc: 'Покраска надводного борта большого морозильного рыболовного траулера "Иван Калинин" эпоксидной эмалью ЭП-439.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/bmrt-ivan-kalinin/'
+            },
+            'project-ocean': {
+                title: 'Северный Океан',
+                images: [
+                    'https://pigment-vl.ru/upload/resize_cache/iblock/ee4/gqq4p3evnwj95f8vm9xm0izsy1zi9sfq/1024_3000_0/9e664ae0_3468_4dbf_97ca_8b800262dbb2.JPG',
+                    'https://pigment-vl.ru/upload/resize_cache/iblock/736/502sw8kdvgg04va6iqv1mkkjytjrt03b/1024_3000_0/29fcf7e6_1914_4f58_b8dc_bc05632aeac4.JPG'
+                ],
+                meta: { type: 'БМРТ', coating: 'ЭП-439', work: 'Полная покраска' },
+                desc: 'Комплексная покраска БМРТ "Северный Океан" - одного из крупнейших рыболовных судов. Использованы эпоксидные эмали для надежной защиты корпуса.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/severnyy-okean-/'
+            },
+            'project-crane': {
+                title: 'Антикоррозионная защита крана',
+                images: [
+                    'https://pigment-vl.ru/upload/iblock/fa8/5b19c7ca_071c_47a2_b744_8a51a29fb7ad.jpg',
+                    'https://pigment-vl.ru/upload/iblock/c94/8ff4f885_d5c6_4357_9e4d_53eaf51c5c80.jpg',
+                    'https://pigment-vl.ru/upload/iblock/d4b/674c81db_45cd_4802_bd09_276a2c8e9e20.jpg'
+                ],
+                meta: { type: 'Промышленный кран', photos: '6', coating: 'Антикор' },
+                desc: 'Профессиональная антикоррозионная защита промышленного крана. Комплексная обработка металлических конструкций с использованием специальных ЛКМ.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/antikorrozionnaya-zashchita-krana/'
+            },
+            'project-rppk': {
+                title: 'РРПК',
+                images: [
+                    'https://pigment-vl.ru/upload/iblock/d5b/img_6096.jpg',
+                    'https://pigment-vl.ru/upload/iblock/d7b/14566752_1251354881617670_2750693924774346752_n-_1_.jpg'
+                ],
+                meta: { type: 'Рыболовное судно', coating: 'ЭП-439', zone: 'Надводная часть' },
+                desc: 'Покраска надводной части судна Российского рыбопромышленного комплекса эпоксидными эмалями. Качественное покрытие для долговременной защиты.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/rpc/'
+            },
+            'project-gucul': {
+                title: 'ПЗ Гуцул - Дальмарпро',
+                images: ['https://pigment-vl.ru/upload/resize_cache/iblock/d57/1024_3000_0/img_8369.jpg'],
+                meta: { year: '2017', coating: 'ЭП-439С', contractor: 'ООО "Дальмарпро"' },
+                desc: 'Окраска надводного борта судна эпоксидной эмалью ЭП-439С. Работы выполнены подрядной организацией ООО "Дальмарпро".',
+                link: 'https://pigment-vl.ru/securables/completed-projects/pz-huckl-callmacro/'
+            },
+            'project-ecolos': {
+                title: 'Завод ECOLOS',
+                images: [
+                    'https://pigment-vl.ru/upload/iblock/ad0/16123673_143162576191121_2373099336620834816_n.jpg',
+                    'https://pigment-vl.ru/upload/iblock/62a/16463885_596447907223476_830467630744731648_n.jpg'
+                ],
+                meta: { type: 'Промышленный объект', location: 'Завод', coating: 'ЛКМ' },
+                desc: 'Поставка и нанесение лакокрасочных материалов на промышленном объекте завода ECOLOS. Антикоррозионная защита производственных конструкций.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/plant-ecolos/'
+            },
+            'project-techflot': {
+                title: 'ООО "СК ТехФлот"',
+                images: ['https://pigment-vl.ru/upload/resize_cache/iblock/f4b/1024_3000_0/img_0522.jpg'],
+                meta: { type: 'Судоходная компания', contractor: 'СК ТехФлот', coating: 'Краски' },
+                desc: 'Покрасочные работы судами компании ООО "СК ТехФлот" с использованием лакокрасочных материалов. Профессиональный подход к антикоррозионной защите.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/sk-tekhflot/'
+            },
+            'project-typical': {
+                title: 'Типовой проект',
+                images: [
+                    'https://pigment-vl.ru/upload/iblock/7dc/ps1qcpun3wpr821uexf2zb1pqp8aui4f/2712e2f5_034c_4f58_b277_b6fb33f4b5d8.JPG',
+                    'https://pigment-vl.ru/upload/iblock/a37/2usvmlg1hnu0y9ox12sq2anp3ynfnn4q/07722660_e882_4011_8b6f_c6a54dc7f43e.JPG'
+                ],
+                meta: { type: 'Серийное судно', coating: 'ЛКМ', work: 'Покраска' },
+                desc: 'Покраска серийного судна по типовому проекту. Использованы высококачественные судовые лакокрасочные материалы для обеспечения надежной защиты корпуса.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/seriynyy/'
+            },
+            'project-handsome': {
+                title: 'Красавец',
+                images: ['https://pigment-vl.ru/upload/resize_cache/iblock/019/1024_3000_0/img_5948.jpg'],
+                meta: { type: 'Рыболовное судно', customer: 'РРПК', coating: 'ЛКМ' },
+                desc: 'Поставка лакокрасочных материалов для судна "Красавец" Русской рыбопромышленной компании. Качественная покраска под руководством капитана Олейничука.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/handsome/'
+            },
+            'project-tumnin': {
+                title: 'Тумнин',
+                images: [
+                    'https://pigment-vl.ru/upload/iblock/985/3po1clp3mhhs9e83jmzwvv1vyiem9plh/1b6044e1_2f1a_4520_be44_99b18a5b6744.JPG',
+                    'https://pigment-vl.ru/upload/iblock/4a0/wgrrjlw49xzj1yp1tf3aoiw8feouohqv/b3f72b71_ebc3_414b_8c20_45038a474ba7.JPG'
+                ],
+                meta: { type: 'Судно', coating: 'ЛКМ', work: 'Покраска' },
+                desc: 'Покрасочные работы на судне "Тумнин". Использованы современные лакокрасочные материалы для антикоррозионной защиты корпуса.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/Tumnin/'
+            },
+            'project-amazonit': {
+                title: 'Амазонит',
+                images: [
+                    'https://pigment-vl.ru/upload/iblock/d46/9ib036nhqpq3f55ib2nrgna7tkhl7mmg/3efbb5ad_d16f_4839_ae37_6e5f316bc46e.JPG',
+                    'https://pigment-vl.ru/upload/iblock/1e5/3h4xpti4mcok3vdzyc90ibhcicqkurny/4a94aeb7_511d_4cae_b398_e0b0941c9666.JPG'
+                ],
+                meta: { type: 'Судно', coating: 'ЛКМ', work: 'Покраска' },
+                desc: 'Комплекс работ по антикоррозионной защите судна "Амазонит". Применены качественные судовые ЛКМ для долговременной защиты.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/amazonit/'
+            },
+            'project-rybak': {
+                title: 'Рыбак',
+                images: [
+                    'https://pigment-vl.ru/upload/iblock/3e0/ow6kc2bueyy6ezdscsji83xr580jveyc/004c1590_cc56_401e_8c67_ecc2ae7a9c8e.JPG',
+                    'https://pigment-vl.ru/upload/iblock/75a/oewrek1q1svbal17z7wn9axctey7rxf5/ca426c4a_efdc_4072_82b2_839e185c2f7f.JPG'
+                ],
+                meta: { type: 'Рыболовное судно', coating: 'ЛКМ', work: 'Покраска' },
+                desc: 'Покраска рыболовного судна "Рыбак". Использованы специальные судовые лакокрасочные материалы для защиты корпуса в морских условиях.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/rybak/'
+            },
+            'project-redcode': {
+                title: 'Код Красный',
+                images: [
+                    'https://pigment-vl.ru/upload/iblock/cdc/oatkpja2cai76s6h8ybg4t39vpjec201/4ce0d911_67eb_4aea_8be9_8609a3305929.JPG',
+                    'https://pigment-vl.ru/upload/iblock/4da/lwn6y4csdjklrclpl7p7dtxdyqrtjout/cf4a4ea4_796a_4fc8_9e0a_fad0d4bb3220.JPG'
+                ],
+                meta: { type: 'Судно', coating: 'ЛКМ', work: 'Покраска' },
+                desc: 'Покрасочные работы на судне "Код Красный". Качественная антикоррозионная защита корпуса с использованием современных материалов.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/kod-krasnyy/'
+            },
+            'project-blue': {
+                title: 'Синий',
+                images: [
+                    'https://pigment-vl.ru/upload/iblock/db9/0tjuamfwxdcx30zcfkc7i6h852awrh35/7dcd52be_64fd_4ea3_807f_2f7ab8f8d561.JPG',
+                    'https://pigment-vl.ru/upload/iblock/dc3/2nbljzg4r82c1qhhvcdhrxxpwui2ivoj/48f28529_2d71_4f2c_8a07_de6e7540e2e9.JPG'
+                ],
+                meta: { type: 'Судно', coating: 'ЛКМ', work: 'Покраска' },
+                desc: 'Покраска судна "Синий" с использованием качественных судовых лакокрасочных материалов. Надежная защита корпуса от коррозии.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/siniy/'
+            },
+            'project-rustika': {
+                title: 'Рустика',
+                images: [
+                    'https://pigment-vl.ru/upload/iblock/b36/drkxu013vrw50rsoispuo6rb0xag6y6w/672e14b8_d1af_4338_ad4c_679a28af5fc6.JPG',
+                    'https://pigment-vl.ru/upload/iblock/f96/igkuqhr9xzkqqxn2gzhhntcy5uexjyoq/b822b6c2_3d01_4afd_93ed_4406743ae7d6.JPG'
+                ],
+                meta: { type: 'Судно', coating: 'ЛКМ', work: 'Покраска' },
+                desc: 'Антикоррозионная защита и покраска судна "Рустика". Применены современные ЛКМ для обеспечения долговечности покрытия.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/rustika/'
+            },
+            'project-serial': {
+                title: 'Серийный',
+                images: [
+                    'https://pigment-vl.ru/upload/iblock/ff5/bynevl7233lpnfcpjwms1harel8314sh/e7210b68_cb69_4e80_92cf_015bcb6533e9.JPG',
+                    'https://pigment-vl.ru/upload/iblock/450/f516n66sp4pl4xvgs913ltiddjwtx965/00e06677_83ff_48ac_aeb0_1a91a259704c.JPG'
+                ],
+                meta: { type: 'Серийное судно', coating: 'ЛКМ', work: 'Покраска' },
+                desc: 'Покраска серийного судна. Типовой проект с использованием стандартных судовых лакокрасочных материалов.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/seriynyy1/'
+            },
+            'project-kran': {
+                title: 'Кран',
+                images: [
+                    'https://pigment-vl.ru/upload/iblock/496/o127idfj8e22fa76o4deuk88cdgyqb48/4cb0af29_db58_43fd_a953_5fe7a9421528.JPG',
+                    'https://pigment-vl.ru/upload/iblock/25b/sxhfb7em2pi71j8m270o38fltqgkymo2/228f9fb7_e643_4fc9_991d_ba572a6ab6f6.JPG'
+                ],
+                meta: { type: 'Промышленный кран', photos: '4', coating: 'Антикор' },
+                desc: 'Антикоррозионная защита промышленного крана. Полный комплекс покрасочных работ металлических конструкций.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/kran-/'
+            },
+            'project-underwater': {
+                title: 'Подводная часть',
+                images: ['https://pigment-vl.ru/upload/resize_cache/iblock/d5d/1024_3000_0/img_6124.jpg'],
+                meta: { type: 'Подводная часть', coating: 'ЭП-0199', layer: '1-й слой' },
+                desc: 'Грунтование подводной части судна первым слоем эпоксидным грунтом ЭП-0199. Специальный состав для защиты корпуса в подводной части.',
+                link: 'https://pigment-vl.ru/securables/completed-projects/the-underwater-part-/'
+            }
+        };
+
+        function openModal(projectId) {
+            const project = projectsData[projectId];
+            if (!project) return;
+            
+            const modal = document.getElementById('projectModal');
+            const content = document.getElementById('modalContent');
+            
+            let metaHtml = '';
+            for (const [key, value] of Object.entries(project.meta)) {
+                metaHtml += `<div><div class="value">${value}</div><div class="label">${key}</div></div>`;
+            }
+            
+            let imagesHtml = '';
+            project.images.forEach(img => {
+                imagesHtml += `<img src="${img}" alt="${project.title}" loading="lazy">`;
+            });
+            
+            content.innerHTML = `
+                <div class="modal-gallery">${imagesHtml}</div>
+                <div class="modal-info">
+                    <h2>${project.title}</h2>
+                    <div class="modal-meta">${metaHtml}</div>
+                    <p class="modal-desc">${project.desc}</p>
+                    <a href="${project.link}" target="_blank" class="modal-link">Источник проекта</a>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('projectModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('projectModal').addEventListener('click', (e) => {
+            if (e.target.id === 'projectModal') closeModal();
+        });
+    </script>
+
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">CSSC <span>SUNRUI</span></div>
+                <p>Официальный поставщик судовых красок CSSC в России. Международные технологии судостроения с гарантией качества.</p>
+            </div>
+            <div>
+                <h4>Продукция</h4>
+                <ul class="footer-links">
+                    <li><a href="#">Антикоррозионные</a></li>
+                    <li><a href="#">Антиобрастающие</a></li>
+                    <li><a href="#">Покрытия танков</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Компания</h4>
+                <ul class="footer-links">
+                    <li><a href="#">О нас</a></li>
+                    <li><a href="#">Наши суда</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Контакты</h4>
+                <ul class="footer-links">
+                    <li><a href="tel:88002225281">8 800 222-52-81</a></li>
+                    <li><a href="mailto:sunrui.cssc@gmail.com">sunrui.cssc@gmail.com</a></li>
+                    <li>Владивосток, Россия</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2026 CSSC SUNRUI Russia. Все права защищены.</div>
+    </footer>
+</body>
+</html>

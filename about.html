@@ -3,40 +3,220 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>О компании — CSSC SUNRUI</title>
-    <meta name="description" content="CSSC SUNRUI — официальный поставщик судовых красок в России. Международные сертификаты, гарантия качества, техническая поддержка.">
+    <title>О компании — SUNRUI Marine Coatings</title>
+    <meta name="description" content="SUNRUI — международный бренд судовых покрытий. Официальный дистрибьютор в России — компания Pigment.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <style>
+        .about-page {
+            padding: 60px 0 80px;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        
+        .about-content h2 {
+            font-size: 36px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 25px;
+            letter-spacing: -0.5px;
+        }
+        
+        .about-content p {
+            font-size: 16px;
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .about-content strong {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .about-image-box {
+            height: 400px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .stat-item {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .stat-num {
+            font-size: 56px;
+            font-weight: 800;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+        
+        .stat-item p {
+            font-size: 16px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+        
+        .about-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 35px;
+            transition: all 0.3s;
+        }
+        
+        .about-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+        
+        .about-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+        
+        .about-card p {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+        
+        .about-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .about-icon svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--accent);
+        }
+        
+        .sectors-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+        
+        .sector-card {
+            background: var(--primary);
+            border-radius: 8px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .sector-card:hover {
+            background: var(--secondary);
+        }
+        
+        .sector-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 10px;
+        }
+        
+        .sector-card p {
+            font-size: 13px;
+            color: var(--gray-light);
+            line-height: 1.6;
+        }
+        
+        .page-header {
+            background: var(--primary);
+            padding: 140px 0 60px;
+            margin-top: 0;
+        }
+        
+        .page-header h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--white);
+        }
+        
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-grid,
+            .sectors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .about-grid,
+            .sectors-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
     <header>
-        <div class="header-top">
-            <div class="container">
-                <div class="header-top-inner">
-                    <div class="header-contacts-top">
-                        <a href="mailto:sunrui.cssc@gmail.com">sunrui.cssc@gmail.com</a>
-                        <span>Официальный поставщик судовых красок CSSC в России</span>
-                    </div>
-                    <div class="social-links">
-                        <a href="#">VK</a>
-                        <a href="#">TG</a>
-                    </div>
-                </div>
-            </div>
-        </div>
         <div class="container">
-            <div class="header-bottom">
+            <div class="header-inner">
                 <a href="index.html" class="logo">
-                    <div class="logo-img">SR</div>
+                    <div class="logo-mark">SR</div>
                     <div class="logo-text">SUN<span>RUI</span></div>
                 </a>
                 <nav>
                     <ul>
                         <li><a href="index.html">Главная</a></li>
                         <li><a href="catalog.html">Каталог</a></li>
-                        <li><a href="about.html">О компании</a></li>
+                        <li class="nav-dropdown">
+                            <a href="#">Инфо</a>
+                            <ul class="dropdown-menu">
+                                <li><a href="about.html">О компании</a></li>
+                                <li><a href="preview-ships.html">Наши объекты</a></li>
+                                <li><a href="reviews.html">Отзывы</a></li>
+                                <li><a href="documents.html">Документы</a></li>
+                                <li><a href="news.html">Новости</a></li>
+                            </ul>
+                        </li>
                         <li><a href="contacts.html">Контакты</a></li>
                     </ul>
                 </nav>
@@ -53,9 +233,6 @@
 
     <div class="page-header">
         <div class="container">
-            <div class="breadcrumb">
-                <a href="index.html">Главная</a> <span>→</span> О компании
-            </div>
             <h1>О компании</h1>
         </div>
     </div>
@@ -64,74 +241,78 @@
         <div class="container">
             <div class="about-content">
                 <div>
-                    <h2>Официальный поставщик судовых красок CSSC в России</h2>
-                    <p>CSSC SUNRUI является официальным поставщиком судовых лакокрасочных материалов CSSC (China Shipbuilding Industry Corporation) на территории Российской Федерации.</p>
-                    <p>CSSC — один из крупнейших мировых производителей судовых покрытий. Продукция используется на ведущих китайских и азиатских верфях, а также в международных судостроительных проектах.</p>
+                    <h2>SUNRUI — международный бренд судовых покрытий</h2>
+                    <p><strong>Компания Pigment</strong> — официальный владелец торгового знака SUNRUI в России, официальный дистрибьютор, поставляющий продукцию напрямую с завода.</p>
+                    <p>Китайская корпорация CSSC (China State Shipbuilding Corporation) — один из крупнейших мировых производителей судовых лакокрасочных материалов. Продукция используется на ведущих китайских и азиатских верфях.</p>
                     <p>Мы обеспечиваем полный цикл услуг: от подбора системы покрытия до технической поддержки на всех этапах окрасочных работ. Работаем напрямую с производителем, гарантируем оригинальность продукции и цены на 10-20% ниже европейских брендов.</p>
                 </div>
-                <div style="display: flex; gap: 15px; flex-wrap: wrap;">
-                    <div style="flex: 1; min-width: 200px; height: 280px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 80px;">🏭</div>
-                </div>
+                <div class="about-image-box"></div>
             </div>
             
             <div class="about-stats">
                 <div class="stat-item">
-                    <div class="stat-num">10+</div>
-                    <p>Лет на рынке</p>
+                    <div class="stat-num">15+</div>
+                    <p>лет на рынке</p>
                 </div>
                 <div class="stat-item">
                     <div class="stat-num">60+</div>
-                    <p>Стран присутствия</p>
+                    <p>стран присутствия</p>
                 </div>
                 <div class="stat-item">
                     <div class="stat-num">500+</div>
-                    <p>Клиентов в России</p>
+                    <p>судов покрыто</p>
                 </div>
             </div>
 
-            <div style="margin-top: 60px;">
-                <div class="section-title">
+            <div>
+                <div class="section-title section-title-dark">
                     <h2>Наши преимущества</h2>
                 </div>
                 <div class="about-grid">
                     <div class="about-card">
-                        <div class="about-icon">📦</div>
+                        <div class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                        </div>
                         <h3>Собственный склад</h3>
-                        <p>Мы поддерживаем складской запас наиболее востребованных материалов для оперативных поставок</p>
+                        <p>Мы поддерживаем складской запас наиболее востребованных материалов во Владивостоке и Санкт-Петербурге</p>
                     </div>
                     <div class="about-card">
-                        <div class="about-icon">🚚</div>
-                        <h3>Доставка по РФ</h3>
-                        <p>Осуществляем доставку во все регионы России собственным транспортом и через транспортные компании</p>
+                        <div class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <h3>Доставка по РФ и СНГ</h3>
+                        <p>Оперативная доставка во все регионы России. Экспорт в Казахстан, Беларусь, Узбекистан</p>
                     </div>
                     <div class="about-card">
-                        <div class="about-icon">👨‍🔧</div>
-                        <h3>Техподдержка</h3>
-                        <p>Наши специалисты помогут подобрать оптимальную систему покрытий и проконтролировать качество работ</p>
+                        <div class="about-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h3>Техподдержка 24/7</h3>
+                        <p>Наши инженеры выезжают на верфь для подбора системы покрытия и контроля качества</p>
                     </div>
                 </div>
             </div>
 
-            <div style="margin-top: 60px;">
-                <div class="section-title">
+            <div style="margin-top: 80px;">
+                <div class="section-title section-title-dark">
                     <h2>Сферы применения</h2>
                 </div>
-                <div class="about-grid" style="grid-template-columns: repeat(4, 1fr);">
-                    <div class="about-card">
-                        <h3>🚢 Суда</h3>
+                <div class="sectors-grid">
+                    <div class="sector-card">
+                        <h3>Суда</h3>
                         <p>Танкеры, контейнеровозы, балкеры, пассажирские суда</p>
                     </div>
-                    <div class="about-card">
-                        <h3>⚓ Порты</h3>
+                    <div class="sector-card">
+                        <h3>Порты</h3>
                         <p>Причальные конструкции, пирсы, швартовное оборудование</p>
                     </div>
-                    <div class="about-card">
-                        <h3>🏗️ Промышленность</h3>
+                    <div class="sector-card">
+                        <h3>Промышленность</h3>
                         <p>Нефтегазовые объекты, электростанции, мосты</p>
                     </div>
-                    <div class="about-card">
-                        <h3>🏭 Строительство</h3>
-                        <p>Металлические конструкции, ангары, склады</p>
+                    <div class="sector-card">
+                        <h3>Шельф</h3>
+                        <p>Морские платформы, буровые установки</p>
                     </div>
                 </div>
             </div>
@@ -142,36 +323,46 @@
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-about">
-                    <span class="logo-text">SUN<span>RUI</span></span>
-                    <p>Официальный поставщик судовых красок CSSC в России. Международные технологии судостроения с гарантией поставок.</p>
+                    <a href="index.html" class="logo">
+                        <div class="logo-mark">SR</div>
+                        <div class="logo-text">SUN<span>RUI</span></div>
+                    </a>
+                    <p>Официальный дистрибьютор судовых покрытий SUNRUI в России. Компания Pigment — владелец торгового знака.</p>
                 </div>
                 <div class="footer-menu">
                     <h4>Продукция</h4>
                     <ul class="footer-links">
-                        <li><a href="catalog.html">Противообрастающие</a></li>
                         <li><a href="catalog.html">Антикоррозионные</a></li>
-                        <li><a href="catalog.html">Ледовые</a></li>
-                        <li><a href="catalog.html">Палубные</a></li>
+                        <li><a href="catalog.html">Антиобрастающие</a></li>
                         <li><a href="catalog.html">Покрытия танков</a></li>
+                        <li><a href="catalog.html">Палубные покрытия</a></li>
                     </ul>
                 </div>
                 <div class="footer-menu">
-                    <h4>Компания</h4>
+                    <h4>Инфо</h4>
                     <ul class="footer-links">
-                        <li><a href="about.html">О нас</a></li>
-                        <li><a href="catalog.html">Каталог</a></li>
-                        <li><a href="contacts.html">Контакты</a></li>
+                        <li><a href="about.html">О компании</a></li>
+                        <li><a href="preview-ships.html">Наши объекты</a></li>
+                        <li><a href="reviews.html">Отзывы</a></li>
+                        <li><a href="documents.html">Документы</a></li>
+                        <li><a href="news.html">Новости</a></li>
+                    </ul>
+                </div>
+                <div class="footer-menu">
+                    <h4>Контакты</h4>
+                    <ul class="footer-links">
+                        <li><a href="contacts.html">Связаться</a></li>
                     </ul>
                 </div>
                 <div class="footer-contact">
                     <h4>Контакты</h4>
                     <p><a href="tel:88002225281">8 800 222-52-81</a></p>
                     <p><a href="mailto:sunrui.cssc@gmail.com">sunrui.cssc@gmail.com</a></p>
-                    <p>Владивосток, Москва, Санкт-Петербург</p>
+                    <p>Россия, Владивосток</p>
                 </div>
             </div>
             <div class="footer-bottom">
-                © 2026 CSSC SUNRUI Russia. Официальный поставщик. Все права защищены.
+                © 2026 SUNRUI Russia. Официальный дистрибьютор — компания Pigment. Все права защищены.
             </div>
         </div>
     </footer>

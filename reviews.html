@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы клиентов — SUNRUI Marine Coatings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .reviews-page { padding: 60px 0 80px; }
+        .reviews-intro { text-align: center; font-size: 18px; color: var(--gray); margin-bottom: 50px; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 25px; margin-bottom: 60px; }
+        .review-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 30px; transition: all 0.3s; }
+        .review-card:hover { border-color: var(--accent); transform: translateY(-3px); box-shadow: 0 15px 40px rgba(0,0,0,0.08); }
+        .review-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .review-avatar { width: 50px; height: 50px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--white); font-weight: 700; font-size: 18px; }
+        .review-header h4 { font-size: 16px; font-weight: 700; color: var(--primary); }
+        .review-company { font-size: 13px; color: var(--gray); }
+        .review-stars { color: var(--accent); font-size: 18px; margin-bottom: 12px; letter-spacing: 3px; }
+        .review-text { font-size: 14px; color: var(--dark); line-height: 1.7; font-style: italic; margin-bottom: 12px; }
+        .review-date { font-size: 12px; color: var(--gray); }
+        .reviews-form { background: var(--light); border-radius: 12px; padding: 40px; max-width: 700px; margin: 0 auto; }
+        .reviews-form h3 { font-size: 28px; font-weight: 700; color: var(--primary); margin-bottom: 10px; text-align: center; }
+        .reviews-form > p { text-align: center; color: var(--gray); margin-bottom: 30px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 14px 18px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; font-family: inherit; background: var(--white); }
+        .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--accent); }
+        .rating-select { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
+        .rating-select span { font-weight: 600; color: var(--primary); }
+        .rating-select label { cursor: pointer; color: var(--accent); }
+        .reviews-form .btn { width: 100%; }
+        .page-header { background: var(--primary); padding: 140px 0 60px; }
+        .page-header h1 { font-size: 48px; font-weight: 800; color: var(--white); }
+        @media (max-width: 768px) { .reviews-grid, .form-row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="index.html" class="logo"><div class="logo-mark">SR</div><div class="logo-text">SUN<span>RUI</span></div></a>
+                <nav><ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li class="nav-dropdown"><a href="#">Инфо</a><ul class="dropdown-menu">
+                        <li><a href="about.html">О компании</a></li>
+                        <li><a href="preview-ships.html">Наши объекты</a></li>
+                        <li><a href="reviews.html">Отзывы</a></li>
+                        <li><a href="documents.html">Документы</a></li>
+                        <li><a href="news.html">Новости</a></li>
+                    </ul></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul></nav>
+                <div class="header-actions">
+                    <div class="phone-block"><a href="tel:88002225281" class="phone-number">8 800 222-52-81</a><span class="phone-label">Бесплатно по России</span></div>
+                    <a href="contacts.html#order" class="btn">Оставить заявку</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="page-header"><div class="container"><h1>Отзывы клиентов</h1></div></div>
+    <section class="reviews-page">
+        <div class="container">
+            <p class="reviews-intro">Мы ценим мнение каждого клиента. Ваши отзывы помогают нам становиться лучше.</p>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header"><div class="review-avatar">А</div><div><h4>Александр Петров</h4><p class="review-company">ООО «Дальморстрой», Владивосток</p></div></div>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«Работаем с SUNRUI уже 3 года. Качество красок на высоте, техническая поддержка оперативная. Особенно довольны антикоррозионными покрытиями».</p>
+                    <p class="review-date">15 января 2026</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header"><div class="review-avatar">С</div><div><h4>Сергей Михайлов</h4><p class="review-company">ООО «Сахалин Марин»</p></div></div>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«Заказывали антиобрастающие покрытия для флота. Расход топлива снизился на 6%. Доставка быстрая, документы в порядке».</p>
+                    <p class="review-date">28 декабря 2025</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header"><div class="review-avatar">В</div><div><h4>Владимир Козлов</h4><p class="review-company">ООО «ВладПортал»</p></div></div>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«Брали грунтовки и эмали для ремонта причальной стенки. Качество соответствует международным стандартам».</p>
+                    <p class="review-date">10 ноября 2025</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header"><div class="review-avatar">И</div><div><h4>Игорь Николаев</h4><p class="review-company">ООО «Дальневосточная судоверфь»</p></div></div>
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">«Сотрудничаем по программе импортозамещения. Качество приятно удивило — не уступает европейским брендам, а цена ниже».</p>
+                    <p class="review-date">22 августа 2025</p>
+                </div>
+            </div>
+            <div class="reviews-form">
+                <h3>Оставить отзыв</h3>
+                <p>Поделитесь своим опытом работы с нами</p>
+                <form>
+                    <div class="form-row">
+                        <div class="form-group"><input type="text" placeholder="Ваше имя" required></div>
+                        <div class="form-group"><input type="text" placeholder="Компания" required></div>
+                    </div>
+                    <div class="form-group"><textarea placeholder="Ваш отзыв" rows="4" required></textarea></div>
+                    <div class="form-group">
+                        <div class="rating-select"><span>Оценка:</span> <label><input type="radio" name="rating" value="5"> ★★★★★</label></div>
+                    </div>
+                    <button type="submit" class="btn">Отправить отзыв</button>
+                </form>
+            </div>
+        </div>
+    </section>
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about"><a href="index.html" class="logo"><div class="logo-mark">SR</div><div class="logo-text">SUN<span>RUI</span></div></a><p>Официальный дистрибьютор судовых покрытий SUNRUI в России.</p></div>
+                <div class="footer-menu"><h4>Продукция</h4><ul class="footer-links"><li><a href="catalog.html">Антикоррозионные</a></li><li><a href="catalog.html">Антиобрастающие</a></li><li><a href="catalog.html">Покрытия танков</a></li></ul></div>
+                <div class="footer-menu"><h4>Инфо</h4><ul class="footer-links"><li><a href="about.html">О компании</a></li><li><a href="preview-ships.html">Объекты</a></li><li><a href="reviews.html">Отзывы</a></li><li><a href="documents.html">Документы</a></li><li><a href="news.html">Новости</a></li></ul></div>
+                <div class="footer-menu"><h4>Контакты</h4><ul class="footer-links"><li><a href="contacts.html">Связаться</a></li></ul></div>
+            </div>
+            <div class="footer-bottom">© 2026 SUNRUI Russia. Официальный дистрибьютор — компания Pigment.</div>
+        </div>
+    </footer>
+</body>
+</html>

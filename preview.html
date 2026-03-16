@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CSSC SUNRUI - Preview Редизайна (Jotun Style)</title>
+    <title>CSSC SUNRUI - Preview Редизайна</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,705 +18,256 @@
             --text-light: #6B7280;
             --border: #E5E7EB;
         }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--text); line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: 'Montserrat', sans-serif; font-weight: 600; }
+        a { text-decoration: none; color: inherit; }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        /* Preview Header */
+        .preview-info { background: var(--primary); color: var(--white); padding: 8px 0; text-align: center; font-size: 12px; opacity: 0.8; }
 
-        body {
-            font-family: 'Inter', sans-serif;
+        /* Header Top */
+        .header-top { background: var(--primary); color: var(--white); padding: 10px 0; font-size: 13px; }
+        .header-top-inner { display: flex; justify-content: space-between; align-items: center; max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+        .header-contacts-top { display: flex; align-items: center; gap: 30px; }
+        .header-contacts-top a { color: var(--white); opacity: 0.9; }
+        .header-top-actions { display: flex; align-items: center; gap: 20px; }
+        .header-phone { font-weight: 600; font-size: 15px; }
+        .header-phone span { font-weight: 400; opacity: 0.8; font-size: 12px; }
+
+        /* Navigation */
+        .nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 40px; height: 70px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 32px; z-index: 100; }
+        .nav-logo { font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 700; color: var(--primary); }
+        .nav-logo span { color: var(--secondary); }
+        .nav-menu { display: flex; gap: 30px; align-items: center; }
+        .nav-item { font-size: 15px; font-weight: 500; color: var(--text); padding: 24px 0; position: relative; cursor: pointer; }
+        .nav-item:hover { color: var(--secondary); }
+        
+        /* Dropdown */
+        .nav-dropdown { position: relative; }
+        .nav-dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
             background: var(--white);
+            min-width: 220px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            border-radius: 0 0 8px 8px;
+            overflow: hidden;
+            z-index: 101;
+        }
+        .nav-dropdown:hover .nav-dropdown-content { display: block; }
+        .nav-dropdown-content a {
+            display: block;
+            padding: 14px 20px;
+            font-size: 14px;
             color: var(--text);
-            line-height: 1.6;
+            transition: all 0.2s ease;
+        }
+        .nav-dropdown-content a:hover { background: var(--background); color: var(--secondary); }
+        .nav-dropdown-arrow { font-size: 10px; margin-left: 4px; }
+
+        .container { max-width: 1400px; margin: 0 auto; padding: 0 40px; }
+
+        /* Hero */
+        .hero { position: relative; height: 85vh; min-height: 550px; display: flex; align-items: center; overflow: hidden; }
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #0B2A4A 0%, #1F6FB2 60%, #0B2A4A 100%); background-size: 200% 200%; animation: heroMove 20s ease infinite; }
+        @keyframes heroMove { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(90deg, rgba(11,42,74,0.85) 0%, rgba(11,42,74,0.4) 50%, rgba(11,42,74,0.2) 100%); }
+        .hero-content { position: relative; z-index: 2; max-width: 700px; padding: 60px; color: var(--white); }
+        .hero-tag { display: inline-block; background: rgba(255,255,255,0.15); padding: 8px 20px; border-radius: 30px; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 24px; border: 1px solid rgba(255,255,255,0.2); }
+        .hero h1 { font-size: 52px; font-weight: 800; line-height: 1.05; margin-bottom: 20px; }
+        .hero p { font-size: 18px; opacity: 0.9; margin-bottom: 35px; }
+        .btn-hero { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; border-radius: 6px; cursor: pointer; transition: all 0.3s ease; }
+        .btn-primary { background: var(--accent); color: var(--white); border: none; }
+        .btn-primary:hover { background: #E55A00; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,106,0,0.35); }
+
+        /* Sections */
+        .section-padding { padding: 80px 0; }
+        .bg-gray { background: var(--background); }
+        .bg-white { background: var(--white); }
+
+        .section-header { margin-bottom: 40px; }
+        .section-header h2 { font-size: 36px; font-weight: 700; color: var(--primary); margin-bottom: 10px; }
+        .section-header p { font-size: 16px; color: var(--text-light); }
+
+        /* Products Grid */
+        .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .product-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: all 0.4s ease; }
+        .product-card:hover { transform: translateY(-5px); box-shadow: 0 15px 35px rgba(0,0,0,0.1); border-color: var(--secondary); }
+        .product-image { height: 200px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); display: flex; align-items: center; justify-content: center; font-size: 64px; }
+        .product-body { padding: 20px; }
+        .product-body h4 { font-size: 16px; font-weight: 600; color: var(--primary); margin-bottom: 8px; }
+        .product-body p { font-size: 13px; color: var(--text-light); }
+        .product-body a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; color: var(--secondary); margin-top: 12px; }
+
+        /* Certifications */
+        .cert-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+        .cert-item { background: var(--white); padding: 24px 16px; border-radius: 10px; text-align: center; border: 1px solid var(--border); transition: all 0.3s ease; }
+        .cert-item:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); border-color: var(--secondary); }
+        .cert-logo { width: 50px; height: 50px; background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; color: var(--white); font-weight: 700; font-size: 12px; }
+        .cert-item h4 { font-size: 13px; font-weight: 600; color: var(--primary); margin-bottom: 4px; }
+        .cert-item p { font-size: 11px; color: var(--text-light); }
+
+        /* Comparison Table */
+        .comparison-table { max-width: 800px; margin: 0 auto; border-collapse: collapse; background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+        .comparison-table th, .comparison-table td { padding: 14px 20px; text-align: left; border-bottom: 1px solid var(--border); }
+        .comparison-table th { background: var(--primary); color: var(--white); font-weight: 600; font-size: 14px; }
+        .comparison-table th:nth-child(2) { text-align: center; background: var(--secondary); }
+        .comparison-table th:nth-child(3) { text-align: center; background: var(--text-light); }
+        .comparison-table td { font-size: 13px; }
+        .comparison-table td:nth-child(2) { text-align: center; font-weight: 600; color: var(--primary); }
+        .comparison-table td:nth-child(3) { text-align: center; color: var(--text-light); }
+        .comparison-table tr:hover { background: var(--background); }
+
+        /* Exhibitions */
+        .exhibitions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .exhibition-card { background: var(--white); padding: 24px; border-radius: 10px; border: 1px solid var(--border); transition: all 0.3s ease; }
+        .exhibition-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+        .exhibition-year { display: inline-block; background: var(--accent); color: var(--white); padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; margin-bottom: 10px; }
+        .exhibition-card h4 { font-size: 16px; color: var(--primary); margin-bottom: 6px; }
+        .exhibition-card p { font-size: 13px; color: var(--text-light); margin-bottom: 10px; }
+        .exhibition-info { display: flex; gap: 8px; flex-wrap: wrap; }
+        .exhibition-info span { font-size: 11px; color: var(--text); padding: 4px 8px; background: var(--background); border-radius: 4px; }
+
+        /* Projects */
+        .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .project-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; transition: all 0.3s ease; }
+        .project-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+        .project-img { height: 180px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); display: flex; align-items: center; justify-content: center; font-size: 56px; }
+        .project-body { padding: 18px; }
+        .project-body h4 { font-size: 15px; color: var(--primary); margin-bottom: 4px; }
+        .project-body p { font-size: 12px; color: var(--text-light); }
+
+        /* Videos */
+        .videos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .video-card { background: var(--white); border-radius: 10px; overflow: hidden; border: 1px solid var(--border); transition: all 0.3s ease; }
+        .video-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.08); }
+        .video-wrapper { height: 160px; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); display: flex; align-items: center; justify-content: center; font-size: 48px; }
+        .video-body { padding: 16px; }
+        .video-body h4 { font-size: 14px; color: var(--primary); margin-bottom: 4px; }
+        .video-body p { font-size: 12px; color: var(--text-light); }
+
+        /* Stats */
+        .stats { padding: 60px 0; background: var(--primary); }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+        .stat-item { text-align: center; }
+        .stat-number { font-family: 'Montserrat', sans-serif; font-size: 42px; font-weight: 800; color: var(--white); line-height: 1; margin-bottom: 6px; }
+        .stat-label { font-size: 13px; color: rgba(255,255,255,0.8); }
+
+        /* CTA */
+        .cta { padding: 70px 0; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); text-align: center; }
+        .cta h2 { font-size: 32px; font-weight: 700; margin-bottom: 12px; }
+        .cta p { font-size: 16px; opacity: 0.9; margin-bottom: 24px; }
+
+        /* Footer */
+        .footer { background: #0A1F38; color: var(--white); padding: 50px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px; }
+        .footer-about .logo-text { font-family: 'Montserrat', sans-serif; font-size: 24px; font-weight: 700; margin-bottom: 14px; display: block; }
+        .footer-about .logo-text span { color: var(--secondary); }
+        .footer-about p { font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.6; }
+        .footer h4 { font-size: 14px; font-weight: 600; margin-bottom: 16px; color: var(--white); }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 10px; }
+        .footer-links a { color: rgba(255,255,255,0.5); font-size: 13px; transition: color 0.3s ease; }
+        .footer-links a:hover { color: var(--white); }
+        .footer-contact p { color: rgba(255,255,255,0.5); font-size: 13px; margin-bottom: 8px; }
+        .footer-contact a { color: var(--white); font-weight: 500; }
+        .social-links { display: flex; gap: 10px; margin-top: 16px; }
+        .social-links a { width: 36px; height: 36px; background: rgba(255,255,255,0.1); border-radius: 6px; display: flex; align-items: center; justify-content: center; transition: background 0.3s ease; }
+        .social-links a:hover { background: var(--secondary); }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 18px; text-align: center; color: rgba(255,255,255,0.3); font-size: 12px; }
+
+        @media (max-width: 1024px) {
+            .products-grid, .exhibitions-grid, .projects-grid, .videos-grid, .cert-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
         }
-
-        h1, h2, h3, h4 {
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 600;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        /* Hero Section - Jotun Style */
-        .hero {
-            position: relative;
-            height: 85vh;
-            min-height: 700px;
-            display: flex;
-            align-items: center;
-            overflow: hidden;
-        }
-
-        .hero-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #0B2A4A 0%, #1F6FB2 60%, #0B2A4A 100%);
-            background-size: 200% 200%;
-            animation: heroMove 20s ease infinite;
-        }
-
-        @keyframes heroMove {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-
-        .hero-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, rgba(11,42,74,0.85) 0%, rgba(11,42,74,0.4) 50%, rgba(11,42,74,0.2) 100%);
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 700px;
-            padding: 60px;
-            color: var(--white);
-        }
-
-        .hero-tag {
-            display: inline-block;
-            background: rgba(255,255,255,0.15);
-            backdrop-filter: blur(10px);
-            padding: 8px 20px;
-            border-radius: 30px;
-            font-size: 13px;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 24px;
-            border: 1px solid rgba(255,255,255,0.2);
-        }
-
-        .hero h1 {
-            font-size: 64px;
-            font-weight: 800;
-            line-height: 1.05;
-            margin-bottom: 24px;
-            letter-spacing: -1px;
-        }
-
-        .hero p {
-            font-size: 20px;
-            opacity: 0.9;
-            margin-bottom: 40px;
-            font-weight: 400;
-            line-height: 1.6;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 16px;
-        }
-
-        .btn-hero {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 16px 32px;
-            font-family: 'Montserrat', sans-serif;
-            font-weight: 600;
-            font-size: 15px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .btn-primary {
-            background: var(--accent);
-            color: var(--white);
-            border: none;
-        }
-
-        .btn-primary:hover {
-            background: #E55A00;
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(255,106,0,0.35);
-        }
-
-        .btn-outline {
-            background: transparent;
-            color: var(--white);
-            border: 2px solid rgba(255,255,255,0.5);
-        }
-
-        .btn-outline:hover {
-            background: var(--white);
-            color: var(--primary);
-        }
-
-        /* Industry Tiles - Jotun Style */
-        .industries {
-            padding: 100px 0;
-            background: var(--background);
-        }
-
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 40px;
-        }
-
-        .section-header {
-            margin-bottom: 50px;
-        }
-
-        .section-header h2 {
-            font-size: 42px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-bottom: 12px;
-            letter-spacing: -0.5px;
-        }
-
-        .section-header p {
-            font-size: 17px;
-            color: var(--text-light);
-        }
-
-        .industry-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-        }
-
-        .industry-tile {
-            position: relative;
-            height: 380px;
-            border-radius: 12px;
-            overflow: hidden;
-            cursor: pointer;
-            group: '';
-        }
-
-        .industry-tile-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            transition: transform 0.6s ease;
-        }
-
-        .industry-tile:hover .industry-tile-bg {
-            transform: scale(1.08);
-        }
-
-        .industry-tile-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(180deg, rgba(11,42,74,0.1) 0%, rgba(11,42,74,0.7) 100%);
-        }
-
-        .industry-tile-content {
-            position: relative;
-            z-index: 2;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 32px;
-            color: var(--white);
-        }
-
-        .industry-tile-icon {
-            font-size: 48px;
-            margin-bottom: 16px;
-            opacity: 0.9;
-        }
-
-        .industry-tile h3 {
-            font-size: 26px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        .industry-tile p {
-            font-size: 15px;
-            opacity: 0.85;
-            margin-bottom: 20px;
-            line-height: 1.5;
-        }
-
-        .industry-tile-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-weight: 600;
-            font-size: 14px;
-            opacity: 0;
-            transform: translateY(10px);
-            transition: all 0.3s ease;
-        }
-
-        .industry-tile:hover .industry-tile-link {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Featured Section - Jotun Style */
-        .featured {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-        }
-
-        .featured-image {
-            position: relative;
-            height: 500px;
-            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .featured-image span {
-            font-size: 120px;
-            opacity: 0.3;
-        }
-
-        .featured-image::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(135deg, rgba(31,111,178,0.3), rgba(11,42,74,0.5));
-        }
-
-        .featured-content {
-            background: var(--primary);
-            color: var(--white);
-            padding: 80px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .featured-tag {
-            display: inline-block;
-            background: rgba(255,255,255,0.15);
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 20px;
-            width: fit-content;
-        }
-
-        .featured-content h2 {
-            font-size: 36px;
-            font-weight: 700;
-            margin-bottom: 20px;
-            line-height: 1.2;
-        }
-
-        .featured-content p {
-            font-size: 17px;
-            opacity: 0.85;
-            margin-bottom: 32px;
-            line-height: 1.7;
-        }
-
-        .featured-content .btn-hero {
-            width: fit-content;
-        }
-
-        /* Products Section */
-        .products {
-            padding: 100px 0;
-            background: var(--white);
-        }
-
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
-        }
-
-        .product-card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            overflow: hidden;
-            transition: all 0.4s ease;
-        }
-
-        .product-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.12);
-            border-color: var(--secondary);
-        }
-
-        .product-image {
-            height: 200px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 56px;
-        }
-
-        .product-body {
-            padding: 28px;
-        }
-
-        .product-body h4 {
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-
-        .product-body p {
-            font-size: 14px;
-            color: var(--text-light);
-            margin-bottom: 20px;
-            line-height: 1.6;
-        }
-
-        .product-body a {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            font-weight: 600;
-            font-size: 14px;
-            color: var(--secondary);
-            transition: color 0.3s ease;
-        }
-
-        .product-body a:hover {
-            color: var(--accent);
-        }
-
-        /* CTA Section */
-        .cta {
-            position: relative;
-            padding: 100px 0;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
-            text-align: center;
-            overflow: hidden;
-        }
-
-        .cta::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-            opacity: 0.5;
-        }
-
-        .cta-content {
-            position: relative;
-            z-index: 2;
-            max-width: 700px;
-            margin: 0 auto;
-            padding: 0 40px;
-        }
-
-        .cta h2 {
-            font-size: 40px;
-            font-weight: 700;
-            margin-bottom: 16px;
-        }
-
-        .cta p {
-            font-size: 18px;
-            opacity: 0.9;
-            margin-bottom: 32px;
-        }
-
-        /* Stats Section */
-        .stats {
-            padding: 80px 0;
-            background: var(--background);
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 40px;
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-family: 'Montserrat', sans-serif;
-            font-size: 56px;
-            font-weight: 800;
-            color: var(--primary);
-            line-height: 1;
-            margin-bottom: 8px;
-        }
-
-        .stat-label {
-            font-size: 15px;
-            color: var(--text-light);
-        }
-
-        /* Features Section */
-        .features {
-            padding: 100px 0;
-            background: var(--white);
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 32px;
-        }
-
-        .feature-card {
-            padding: 40px;
-            background: var(--background);
-            border-radius: 12px;
-            transition: all 0.3s ease;
-feature-card:hover {
-        }
-
-        .            background: var(--primary);
-            color: var(--white);
-        }
-
-        .feature-card:hover .feature-icon {
-            background: var(--white);
-            color: var(--primary);
-        }
-
-        .feature-card:hover p {
-            color: rgba(255,255,255,0.8);
-        }
-
-        .feature-icon {
-            width: 60px;
-            height: 60px;
-            background: var(--primary);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            margin-bottom: 24px;
-            transition: all 0.3s ease;
-        }
-
-        .feature-card h4 {
-            font-size: 20px;
-            font-weight: 600;
-            margin-bottom: 12px;
-            color: var(--primary);
-        }
-
-        .feature-card:hover h4 {
-            color: var(--white);
-        }
-
-        .feature-card p {
-            font-size: 15px;
-            color: var(--text-light);
-            line-height: 1.6;
-            transition: color 0.3s ease;
-        }
-
-        /* Preview Info */
-        .preview-info {
-            background: var(--primary);
-            color: var(--white);
-            padding: 16px 0;
-            text-align: center;
-        }
-
-        .preview-info h3 {
-            font-size: 20px;
-            margin-bottom: 4px;
-        }
-
-        .preview-info p {
-            opacity: 0.8;
-            font-size: 14px;
-        }
-
-        /* Responsive */
-        @media (max-width: 1200px) {
-            .industry-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .products-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .features-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
         @media (max-width: 768px) {
-            .hero h1 {
-                font-size: 40px;
-            }
-            .hero-content {
-                padding: 30px;
-            }
-            .industry-grid {
-                grid-template-columns: 1fr;
-            }
-            .featured {
-                grid-template-columns: 1fr;
-            }
-            .featured-image {
-                height: 300px;
-            }
-            .featured-content {
-                padding: 40px;
-            }
-            .products-grid {
-                grid-template-columns: 1fr;
-            }
-            .features-grid {
-                grid-template-columns: 1fr;
-            }
-            .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
+            .hero h1 { font-size: 32px; }
+            .hero-content { padding: 30px; }
+            .products-grid, .exhibitions-grid, .projects-grid, .videos-grid, .cert-grid, .footer-grid, .stats-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
-    <!-- Preview Header -->
-    <div class="preview-info">
-        <h3>ПРЕДПРОСМОТР РЕДИЗАЙНА — СТИЛЬ JOTUN</h3>
-        <p>CSSC SUNRUI — международный судостроительный бренд</p>
+    <!-- Header Top -->
+    <div class="header-top">
+        <div class="header-top-inner">
+            <div class="header-contacts-top">
+                <a href="mailto:sunrui.cssc@gmail.com">sunrui.cssc@gmail.com</a>
+                <span>Официальный поставщик SUNRUI в России</span>
+            </div>
+            <div class="header-top-actions">
+                <div class="header-phone">
+                    8 800 222-52-81 <span>Бесплатно по России</span>
+                </div>
+                <a href="#" class="btn-hero btn-primary" style="padding: 8px 20px; font-size: 13px;">Оставить заявку</a>
+            </div>
+        </div>
     </div>
 
-    <!-- Hero Section -->
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-logo">CSSC <span>SUNRUI</span></div>
+        <div class="nav-menu">
+            <a href="#" class="nav-item">Главная</a>
+            <a href="#" class="nav-item">Каталог</a>
+            <div class="nav-dropdown">
+                <span class="nav-item">Инфо <span class="nav-dropdown-arrow">▼</span></span>
+                <div class="nav-dropdown-content">
+                    <a href="https://ancorr.ru/about/">О компании</a>
+                    <a href="#">Отзывы</a>
+                    <a href="https://ancorr.ru/doc/">Документы</a>
+                    <a href="https://ancorr.ru/news/">Новости</a>
+                </div>
+            </div>
+            <a href="#" class="nav-item">Контакты</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
     <section class="hero">
         <div class="hero-bg"></div>
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <span class="hero-tag">Официальный поставщик в России</span>
-            <h1>Судовые краски CSSC с международной сертификацией</h1>
-            <p>Антикоррозионные покрытия для судостроения. Технологии мирового уровня с гарантией качества.</p>
-            <div class="hero-buttons">
-                <a href="#" class="btn-hero btn-primary">Получить консультацию</a>
-                <a href="#" class="btn-hero btn-outline">Смотреть каталог</a>
-            </div>
+            <h1>Судовые краски SUNRUI с международной сертификацией</h1>
+            <p>Снижение расхода топлива до 8%</p>
+            <p style="margin-top: 10px; font-size: 16px; opacity: 0.85;">Цена на 10-20% ниже европейских брендов</p>
+            <a href="#" class="btn-hero btn-primary" style="margin-top: 30px;">Получить консультацию</a>
         </div>
     </section>
 
-    <!-- Industry Tiles -->
-    <section class="industries">
-        <div class="container">
-            <div class="section-header">
-                <h2>Выберите направление</h2>
-                <p>Полный спектр судовых лакокрасочных материалов для всех типов судов и морских конструкций</p>
-            </div>
-            <div class="industry-grid">
-                <div class="industry-tile">
-                    <div class="industry-tile-bg"></div>
-                    <div class="industry-tile-overlay"></div>
-                    <div class="industry-tile-content">
-                        <div class="industry-tile-icon">🚢</div>
-                        <h3>Shipping</h3>
-                        <p>Защита корпусов грузовых судов, танкеров и контейнеровозов</p>
-                        <a href="#" class="industry-tile-link">Подробнее →</a>
-                    </div>
-                </div>
-                <div class="industry-tile">
-                    <div class="industry-tile-bg" style="background: linear-gradient(135deg, #1F6FB2 0%, #0B2A4A 100%);"></div>
-                    <div class="industry-tile-overlay"></div>
-                    <div class="industry-tile-content">
-                        <div class="industry-tile-icon">🛢️</div>
-                        <h3>Энергетика</h3>
-                        <p>Покрытия для морских платформ и нефтегазовых сооружений</p>
-                        <a href="#" class="industry-tile-link">Подробнее →</a>
-                    </div>
-                </div>
-                <div class="industry-tile">
-                    <div class="industry-tile-bg" style="background: linear-gradient(135deg, #0B2A4A 0%, #FF6A00 100%);"></div>
-                    <div class="industry-tile-overlay"></div>
-                    <div class="industry-tile-content">
-                        <div class="industry-tile-icon">🏗️</div>
-                        <h3>Инфраструктура</h3>
-                        <p>Защита портов, причалов и морских конструкций</p>
-                        <a href="#" class="industry-tile-link">Подробнее →</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Featured Section -->
-    <section class="featured">
-        <div class="featured-image">
-            <span>⚓</span>
-        </div>
-        <div class="featured-content">
-            <span class="featured-tag">Технологии</span>
-            <h2>Антиобрастающие покрытия нового поколения</h2>
-            <p>Снижение расхода топлива до 8% благодаря инновационной формуле. Долговечная защита корпуса от обрастания морскими организмами. Соответствие международным экологическим стандартам.</p>
-            <a href="#" class="btn-hero btn-outline">Узнать больше</a>
-        </div>
-    </section>
-
-    <!-- Products Section -->
-    <section class="products">
+    <!-- Products -->
+    <section class="section-padding bg-white">
         <div class="container">
             <div class="section-header">
                 <h2>Продукция CSSC</h2>
-                <p>Качественные лакокрасочные материалы для морских и промышленных применений</p>
+                <p>Качественные лакокрасочные материалы для морских применений</p>
             </div>
             <div class="products-grid">
                 <div class="product-card">
-                    <div class="product-image">🛡️</div>
+                    <div class="product-image">🪣</div>
                     <div class="product-body">
                         <h4>Антикоррозионные</h4>
-                        <p>Эпоксидные и полиуретановые покрытия для защиты корпуса</p>
+                        <p>Защита корпуса от коррозии</p>
                         <a href="#">Каталог →</a>
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-image">⚓</div>
+                    <div class="product-image">🪣</div>
                     <div class="product-body">
                         <h4>Антиобрастающие</h4>
-                        <p>Самошлифующиеся покрытия CDP типа для подводной части</p>
+                        <p>Защита от обрастания</p>
                         <a href="#">Каталог →</a>
                     </div>
                 </div>
                 <div class="product-card">
-                    <div class="product-image">🛢️</div>
+                    <div class="product-image">🪣</div>
                     <div class="product-body">
                         <h4>Покрытия танков</h4>
-                        <p>Защита балластных и грузовых танков от коррозии</p>
-                        <a href="#">Каталог →</a>
-                    </div>
-                </div>
-                <div class="product-card">
-                    <div class="product-image">🔥</div>
-                    <div class="product-body">
-                        <h4>Огнезащитные</h4>
-                        <p>Сертифицированная огнезащита для морских конструкций</p>
+                        <p>Защита балластных танков</p>
                         <a href="#">Каталог →</a>
                     </div>
                 </div>
@@ -724,92 +275,177 @@ feature-card:hover {
         </div>
     </section>
 
-    <!-- Featured Section 2 -->
-    <section class="featured">
-        <div class="featured-content" style="background: var(--secondary);">
-            <span class="featured-tag">Качество</span>
-            <h2>Международные сертификаты</h2>
-            <p>Продукция CSSC сертифицирована ведущими морскими классификационными обществами: IMO, DNV, ABS, Lloyd's Register. Гарантия качества на каждом этапе производства.</p>
-            <a href="#" class="btn-hero btn-outline">Сертификаты</a>
-        </div>
-        <div class="featured-image" style="background: linear-gradient(135deg, #1F6FB2 0%, #0B2A4A 100%);">
-            <span>🏆</span>
+    <!-- Certifications -->
+    <section class="section-padding bg-gray">
+        <div class="container">
+            <div class="section-header">
+                <h2>Международные сертификаты</h2>
+                <p>Продукция CSSC сертифицирована ведущими морскими классификационными обществами</p>
+            </div>
+            <div class="cert-grid">
+                <div class="cert-item"><div class="cert-logo">IMO</div><h4>IMO</h4><p>Международная морская организация</p></div>
+                <div class="cert-item"><div class="cert-logo">DNV</div><h4>DNV</h4><p>Норвежское классификационное общество</p></div>
+                <div class="cert-item"><div class="cert-logo">ABS</div><h4>ABS</h4><p>Американское бюро судоходства</p></div>
+                <div class="cert-item"><div class="cert-logo">LR</div><h4>Lloyd's</h4><p>Регистр Ллойда</p></div>
+                <div class="cert-item"><div class="cert-logo">ISO</div><h4>ISO</h4><p>Система менеджмента качества</p></div>
+            </div>
         </div>
     </section>
 
-    <!-- Stats Section -->
+    <!-- Comparison -->
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="section-header">
+                <h2>CSSC vs Российские производители</h2>
+                <p>Сравнение судовых покрытий CSSC с российскими аналогами</p>
+            </div>
+            <table class="comparison-table">
+                <thead><tr><th>Параметр</th><th>CSSC</th><th>Российские ЛКМ</th></tr></thead>
+                <tbody>
+                    <tr><td>Международные сертификаты</td><td>IMO, DNV, ABS, Lloyd's</td><td>Чаще только ГОСТ</td></tr>
+                    <tr><td>Срок службы покрытий</td><td>до 15 лет</td><td>8–10 лет</td></tr>
+                    <tr><td>Антиобрастающие технологии</td><td>Полный цикл</td><td>Ограниченно</td></tr>
+                    <tr><td>Расход краски</td><td>Ниже на 10-15%</td><td>Средний</td></tr>
+                    <tr><td>Цена</td><td>На 10-20% ниже европейских</td><td>Средняя</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Exhibitions -->
+    <section class="section-padding bg-gray">
+        <div class="container">
+            <div class="section-header">
+                <h2>Выставки и мероприятия</h2>
+                <p>Мы участвуем в ведущих отраслевых выставках</p>
+            </div>
+            <div class="exhibitions-grid">
+                <div class="exhibition-card">
+                    <span class="exhibition-year">2025</span>
+                    <h4>НЕВА</h4>
+                    <p>Международная выставка судостроения</p>
+                    <div class="exhibition-info"><span>Санкт-Петербург</span><span>Стенд Н3-247</span></div>
+                </div>
+                <div class="exhibition-card">
+                    <span class="exhibition-year">2024</span>
+                    <h4>Интерлакокраска</h4>
+                    <p>Международная выставка ЛКМ</p>
+                    <div class="exhibition-info"><span>Москва, Экспоцентр</span><span>Стенд 72C70</span></div>
+                </div>
+                <div class="exhibition-card">
+                    <span class="exhibition-year">2024</span>
+                    <h4>SMM</h4>
+                    <p>Международная судостроительная выставка</p>
+                    <div class="exhibition-info"><span>Гамбург, Германия</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section-padding bg-white">
+        <div class="container">
+            <div class="section-header">
+                <h2>Наши объекты</h2>
+                <p>Реализованные проекты с использованием покрытий CSSC</p>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-img">🚢</div>
+                    <div class="project-body"><h4>Танкеры</h4><p>Антикоррозионная защита танкеров</p></div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">🚢</div>
+                    <div class="project-body"><h4>Контейнеровозы</h4><p>Покрытия для контейнеровозов</p></div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img">🚢</div>
+                    <div class="project-body"><h4>Балкеры</h4><p>Защита корпусов балкеров</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos -->
+    <section class="section-padding bg-gray">
+        <div class="container">
+            <div class="section-header">
+                <h2>Наши видео</h2>
+                <p>Видео о продукции и технологиях CSSC</p>
+            </div>
+            <div class="videos-grid">
+                <div class="video-card">
+                    <div class="video-wrapper">🎬</div>
+                    <div class="video-body"><h4>О бренде CSSC</h4><p>Презентация компании</p></div>
+                </div>
+                <div class="video-card">
+                    <div class="video-wrapper">🎬</div>
+                    <div class="video-body"><h4>Технологии нанесения</h4><p>Процесс нанесения</p></div>
+                </div>
+                <div class="video-card">
+                    <div class="video-wrapper">🎬</div>
+                    <div class="video-body"><h4>Проекты клиентов</h4><p>Примеры работ</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
     <section class="stats">
         <div class="container">
             <div class="stats-grid">
-                <div class="stat-item">
-                    <div class="stat-number">15+</div>
-                    <div class="stat-label">Лет на рынке</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">60+</div>
-                    <div class="stat-label">Стран присутствия</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">500+</div>
-                    <div class="stat-label">Клиентов в России</div>
-                </div>
-                <div class="stat-item">
-                    <div class="stat-number">99%</div>
-                    <div class="stat-label">Довольных клиентов</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features -->
-    <section class="features">
-        <div class="container">
-            <div class="section-header">
-                <h2>Почему выбирают CSSC SUNRUI</h2>
-                <p>Надёжный партнёр в судостроительной отрасли</p>
-            </div>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <div class="feature-icon">✓</div>
-                    <h4>Официальный поставщик</h4>
-                    <p>Прямые поставки от производителя с гарантией оригинальной продукции</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">🏆</div>
-                    <h4>Международные сертификаты</h4>
-                    <p>Сертификаты IMO, DNV, ABS, Lloyd's Register, ISO 9001</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">15</div>
-                    <h4>Срок службы до 15 лет</h4>
-                    <p>Преимущество перед российскими и европейскими аналогами</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">⚡</div>
-                    <h4>Антиобрастающие технологии</h4>
-                    <p>Снижение расхода топлива до 8% благодаря инновациям</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">📦</div>
-                    <h4>Собственный склад</h4>
-                    <p>Оперативные поставки по всей России</p>
-                </div>
-                <div class="feature-card">
-                    <div class="feature-icon">👨‍🔧</div>
-                    <h4>Техническая поддержка</h4>
-                    <p>Инженерное сопровождение на всех этапах проекта</p>
-                </div>
+                <div class="stat-item"><div class="stat-number">15+</div><div class="stat-label">Лет на рынке</div></div>
+                <div class="stat-item"><div class="stat-number">60+</div><div class="stat-label">Стран присутствия</div></div>
+                <div class="stat-item"><div class="stat-number">500+</div><div class="stat-label">Клиентов в России</div></div>
+                <div class="stat-item"><div class="stat-number">99%</div><div class="stat-label">Довольных клиентов</div></div>
             </div>
         </div>
     </section>
 
     <!-- CTA -->
     <section class="cta">
-        <div class="cta-content">
+        <div class="container">
             <h2>Нужна консультация?</h2>
-            <p>Наши инженеры-технологи помогут подобрать оптимальное покрытие для вашего судна</p>
+            <p>Наши инженеры-технологи помогут подобрать оптимальное покрытие</p>
             <a href="#" class="btn-hero btn-primary">Оставить заявку</a>
         </div>
     </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <span class="logo-text">CSSC <span>SUNRUI</span></span>
+                    <p>Официальный поставщик судовых красок CSSC в России. Международные технологии судостроения.</p>
+                </div>
+                <div>
+                    <h4>Продукция</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Антикоррозионные</a></li>
+                        <li><a href="#">Антиобрастающие</a></li>
+                        <li><a href="#">Покрытия танков</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Инфо</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://ancorr.ru/about/">О компании</a></li>
+                        <li><a href="#">Отзывы</a></li>
+                        <li><a href="https://ancorr.ru/doc/">Документы</a></li>
+                        <li><a href="https://ancorr.ru/news/">Новости</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Контакты</h4>
+                    <p>8 800 222-52-81</p>
+                    <p>sunrui.cssc@gmail.com</p>
+                    <p>Россия, Владивосток</p>
+                    <div class="social-links"><a href="#">VK</a><a href="#">TG</a></div>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2026 CSSC SUNRUI Russia. Официальный поставщик. Все права защищены.</div>
+        </div>
+    </footer>
 </body>
 </html>
